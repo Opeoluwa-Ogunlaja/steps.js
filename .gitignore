@@ -1,0 +1,10 @@
+node_modules
+dist
+*.tgz
+*.log
+.DS_Store
+.vscode
+.idea
+
+# The brief this was built from. It names a private app.
+PROMPT.md

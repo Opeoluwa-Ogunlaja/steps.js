@@ -1,0 +1,8 @@
+dist
+docs
+node_modules
+package-lock.json
+test/fixtures
+test/traces
+PROMPT.md
+*.md

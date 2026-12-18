@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+docs/assets/steps.min.js linguist-generated
+test/fixtures/*.json linguist-generated
+test/traces/*.json linguist-generated
+docs/** linguist-documentation
