@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the guide
+    url: https://opeoluwa-ogunlaja.github.io/steps.js/guide.html
+    about: How to set up permissions, strides and directions, and what each problem means.

@@ -1,0 +1,36 @@
+name: Phone report
+description: Tell us how steps.js did on your phone. Good news counts too.
+title: 'Phone report: '
+labels: [phone report]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Phone and system version
+      placeholder: Pixel 8, Android 16
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 142
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: What happened
+      description: Steps you counted and steps it showed, the real distance and the distance it showed. Or paste your field test table.
+    validations:
+      required: true
+  - type: textarea
+    id: conditions
+    attributes:
+      label: How you walked
+      description: How you held the phone, your pace, the ground, and whether you had set your stride.
+  - type: textarea
+    id: file
+    attributes:
+      label: Saved walk
+      description: The demo can save a walk as a file. Drag it here if you have one. It holds motion readings and no location.
