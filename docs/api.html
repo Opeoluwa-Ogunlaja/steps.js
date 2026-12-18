@@ -82,7 +82,7 @@
 </nav>
 <div class="article">
 <h1>API reference</h1>
-<p class="lead">Everything that <code>stepsjs</code> and <code>stepsjs/react</code> export. Distances are in metres, times in seconds unless the name or the table says milliseconds, and directions in degrees clockwise.</p>
+<p class="lead">Everything that <code>@opeoluwa-ogunlaja/steps</code> and <code>@opeoluwa-ogunlaja/steps/react</code> export. Distances are in metres, times in seconds unless the name or the table says milliseconds, and directions in degrees clockwise.</p>
 <p>Types ship with the package, so your editor shows all of this too. With a script tag, the core functions are on the <code>Steps</code> global.</p>
 
 <h2 id="counter">The counter</h2>
@@ -101,7 +101,7 @@
 <tr><td><code>source</code></td><td><code>SampleSource</code></td><td>none</td><td>Readings to use in place of the phone’s sensors. See <a href="#replayWalk">replayWalk</a>.</td></tr>
 </tbody>
 </table></div>
-<div class="code" data-title="Example"><pre><code class="js">import { createStepCounter } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { createStepCounter } from '@opeoluwa-ogunlaja/steps'
 
 const counter = createStepCounter({ k: 0.47, wakeLock: true })
 const unsubscribe = counter.subscribe(state =&gt; console.log(state.steps, state.distance))
@@ -164,7 +164,7 @@ document.querySelector('#stop').addEventListener('click', () =&gt; {
 <div class="code" data-title="Signature"><pre><code class="js">useSteps(options?: StepCounterOptions): UseSteps</code></pre></div>
 <p>One counter for the life of a component. It takes the same options as <a href="#createStepCounter">createStepCounter</a>. It returns every field of <a href="#StepState">StepState</a>, along with <code>requestPermission</code>, <code>start</code>, <code>stop</code>, <code>reset</code>, <code>getSamples</code> and <code>watchOrientation</code>.</p>
 <p>Those functions stay the same between renders, so they are safe in dependency lists. Changing <code>k</code> during a walk applies without restarting it. Unmounting switches everything off.</p>
-<div class="code" data-title="Example"><pre><code class="js">import { useSteps } from 'stepsjs/react'
+<div class="code" data-title="Example"><pre><code class="js">import { useSteps } from '@opeoluwa-ogunlaja/steps/react'
 
 export function Cadence() {
   const { status, cadence, requestPermission, start, stop } = useSteps({ wakeLock: true })
@@ -194,7 +194,7 @@ export function Cadence() {
 <tr><td><code>clear()</code></td><td>nothing</td><td>Forgets it.</td></tr>
 </tbody>
 </table></div>
-<div class="code" data-title="Example"><pre><code class="js">import { useSteps, useStride } from 'stepsjs/react'
+<div class="code" data-title="Example"><pre><code class="js">import { useSteps, useStride } from '@opeoluwa-ogunlaja/steps/react'
 
 export function Stride() {
   const { k, calibration, clear } = useStride({ key: 'ada' })
@@ -214,7 +214,7 @@ export function Stride() {
 <div class="code" data-title="Signature"><pre><code class="js">calibrateStride(walk: WalkResult, metres: number): StrideCalibration | null</code></pre></div>
 <p>Turns a walk over a known distance into a calibration that is ready to save. Returns <code>null</code> in the same cases as <a href="#calibrate">calibrate</a>.</p>
 <p>A <code>StrideCalibration</code> has <code>k</code>, the <code>distance</code> walked, the number of <code>steps</code>, and <code>at</code>, the date as text.</p>
-<div class="code" data-title="Example"><pre><code class="js">import { calibrateStride, estimateWalk, simulateWalk } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { calibrateStride, estimateWalk, simulateWalk } from '@opeoluwa-ogunlaja/steps'
 
 const walk = estimateWalk(simulateWalk({ steps: 14 }))
 const calibration = calibrateStride(walk, 10)
@@ -239,7 +239,7 @@ console.log(calibration?.k ?? 'Walk it again')</code></pre></div>
 <tr><td><code>subscribe(listener)</code></td><td><code>() =&gt; void</code></td><td>Calls <code>listener</code> when the stride changes here or in another tab.</td></tr>
 </tbody>
 </table></div>
-<div class="code" data-title="Example"><pre><code class="js">import { createStepCounter, createStrideStore } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { createStepCounter, createStrideStore } from '@opeoluwa-ogunlaja/steps'
 
 // Keep the stride for this visit only, under the person's name.
 const stride = createStrideStore({ key: 'ada', storage: sessionStorage })
@@ -282,7 +282,7 @@ stride.subscribe(() =&gt; counter.setOptions({ k: stride.get()?.k }))</code></pr
 <tr><td><code>reason</code></td><td><code>'no-samples' | 'no-steps'</code></td><td>Why there are no steps. Missing when there are some.</td></tr>
 </tbody>
 </table></div>
-<div class="code" data-title="Example"><pre><code class="js">import { estimateWalk, simulateWalk } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { estimateWalk, simulateWalk } from '@opeoluwa-ogunlaja/steps'
 
 const samples = simulateWalk({ steps: 20, heading: 45 })
 const { steps, straight, bearing } = estimateWalk(samples, { k: 0.48 })
@@ -292,7 +292,7 @@ console.log(steps.length, straight.toFixed(1), Math.round(bearing))</code></pre>
 <div class="code" data-title="Signature"><pre><code class="js">walkSignal(samples: WalkSample[], options?: WalkOptions): WalkSignal</code></pre></div>
 <p>The signal after each stage of the algorithm. Use it to draw a walk, or to see why a step was counted or missed. It takes the same options as <a href="#estimateWalk">estimateWalk</a>.</p>
 <p>It returns lists of equal length: <code>t</code>, <code>raw</code>, <code>detrended</code> and <code>smoothed</code>. It also returns <code>peakThreshold</code> and <code>valleyThreshold</code>, the two limits, and <code>peaks</code>, the positions of the counted steps in those lists.</p>
-<div class="code" data-title="Example"><pre><code class="js">import { simulateWalk, walkSignal } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { simulateWalk, walkSignal } from '@opeoluwa-ogunlaja/steps'
 
 const signal = walkSignal(simulateWalk({ steps: 10 }))
 const times = signal.peaks.map(i =&gt; signal.t[i].toFixed(2))
@@ -301,7 +301,7 @@ console.log(`Steps at ${times.join(', ')} seconds`)</code></pre></div>
 <h3 id="calibrate">calibrate</h3>
 <div class="code" data-title="Signature"><pre><code class="js">calibrate(walk: WalkResult, metres: number): number | null</code></pre></div>
 <p>Works out the stride constant from a walk over a known distance. Returns <code>null</code> if the walk has fewer than 4 steps, was interrupted, or gives a constant outside <a href="#K_RANGE">K_RANGE</a>. Use <a href="#calibrateStride">calibrateStride</a> if you want something to save.</p>
-<div class="code" data-title="Example"><pre><code class="js">import { calibrate, estimateWalk, simulateWalk } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { calibrate, estimateWalk, simulateWalk } from '@opeoluwa-ogunlaja/steps'
 
 const walk = estimateWalk(simulateWalk({ steps: 14 }))
 console.log(calibrate(walk, 10)) // a number
@@ -310,14 +310,14 @@ console.log(calibrate(walk, 500)) // null, nobody strides 35 metres</code></pre>
 <h3 id="weinbergLength">weinbergLength</h3>
 <div class="code" data-title="Signature"><pre><code class="js">weinbergLength(range: number, k?: number): number</code></pre></div>
 <p>The length of one step in metres, from how far the signal swung during it in m/s². The formula is on the <a href="how-it-works.html#length">How it works</a> page. <code>k</code> is 0.5 unless you pass one.</p>
-<div class="code" data-title="Example"><pre><code class="js">import { weinbergLength } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { weinbergLength } from '@opeoluwa-ogunlaja/steps'
 
 console.log(weinbergLength(6, 0.5)) // about 0.78</code></pre></div>
 
 <h3 id="circularMean">circularMean</h3>
 <div class="code" data-title="Signature"><pre><code class="js">circularMean(degrees: number[]): number | null</code></pre></div>
 <p>The average of some directions. It gets north right, where an ordinary average doesn’t. Returns <code>null</code> for an empty list, or when the directions cancel out.</p>
-<div class="code" data-title="Example"><pre><code class="js">import { circularMean } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { circularMean } from '@opeoluwa-ogunlaja/steps'
 
 console.log(circularMean([350, 20])) // 5, and not 185
 console.log(circularMean([0, 180])) // null</code></pre></div>
@@ -325,14 +325,14 @@ console.log(circularMean([0, 180])) // null</code></pre></div>
 <h3 id="sightedHeight">sightedHeight</h3>
 <div class="code" data-title="Signature"><pre><code class="js">sightedHeight(distance: number, angle: number, eyeHeight: number): number | null</code></pre></div>
 <p>The height of something you can’t reach, from how far back you stand, the angle up to its top, and the height of your eyes. Assumes level ground. Returns <code>null</code> when the angle is below 3 degrees or above 80.</p>
-<div class="code" data-title="Example"><pre><code class="js">import { sightedHeight } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { sightedHeight } from '@opeoluwa-ogunlaja/steps'
 
 console.log(sightedHeight(12, 40, 1.6)) // about 11.7</code></pre></div>
 
 <h3 id="metresToFeet">metresToFeet</h3>
 <div class="code" data-title="Signature"><pre><code class="js">metresToFeet(metres: number): number</code></pre></div>
 <p>Everything in steps.js is in metres. This is the one conversion it includes.</p>
-<div class="code" data-title="Example"><pre><code class="js">import { metresToFeet } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { metresToFeet } from '@opeoluwa-ogunlaja/steps'
 
 console.log(metresToFeet(10).toFixed(1)) // 32.8</code></pre></div>
 
@@ -356,7 +356,7 @@ console.log(metresToFeet(10).toFixed(1)) // 32.8</code></pre></div>
 <tr><td><code>jitter</code></td><td><code>0</code></td><td>Unevenness of the reading times, from 0 to 1.</td></tr>
 </tbody>
 </table></div>
-<div class="code" data-title="Example"><pre><code class="js">import { estimateWalk, simulateWalk } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { estimateWalk, simulateWalk } from '@opeoluwa-ogunlaja/steps'
 
 // Twenty steps north, then twenty steps east.
 const corner = simulateWalk({ steps: 40, heading: step =&gt; (step &lt; 20 ? 0 : 90) })
@@ -367,7 +367,7 @@ console.log(`Walked ${path.toFixed(1)} m to get ${straight.toFixed(1)} m away`)<
 <div class="code" data-title="Signature"><pre><code class="js">replayWalk(samples: WalkSample[], options?: { speed?: number }): SampleSource</code></pre></div>
 <p>Plays a recording into a counter in its own time. A <code>speed</code> of 2 plays it twice as fast.</p>
 <p>A <code>SampleSource</code> is a plain function, so you can write your own, for example to read a sensor over Bluetooth. It is called when a walk starts, with a function to call for each reading. It returns a function that stops. Times must not go backwards, and headings are taken to be from north.</p>
-<div class="code" data-title="Example"><pre><code class="js">import { createStepCounter, replayWalk, simulateWalk } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { createStepCounter, replayWalk, simulateWalk } from '@opeoluwa-ogunlaja/steps'
 
 const recorded = createStepCounter({ source: replayWalk(simulateWalk(), { speed: 4 }) })
 recorded.start()
@@ -387,7 +387,7 @@ still.start()</code></pre></div>
 <p><code>0.5</code>. The stride constant used until somebody calibrates. It is a starting guess, not a measurement.</p>
 <h3 id="K_RANGE">K_RANGE</h3>
 <p><code>[0.25, 0.95]</code>. A calibration outside this range is refused, because no real stride gives it.</p>
-<div class="code" data-title="Example"><pre><code class="js">import { DEFAULT_K, K_RANGE } from 'stepsjs'
+<div class="code" data-title="Example"><pre><code class="js">import { DEFAULT_K, K_RANGE } from '@opeoluwa-ogunlaja/steps'
 
 console.log(`Starts at ${DEFAULT_K}, allowed from ${K_RANGE[0]} to ${K_RANGE[1]}`)</code></pre></div>
 </div>

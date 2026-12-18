@@ -29,7 +29,7 @@
 <script type="module" src="assets/js/site.js"></script>
 <script defer src="assets/steps.min.js"></script>
 <script type="module" src="assets/js/demo-walk.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "steps.js", "alternateName": "stepsjs", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, {"@type": "SoftwareSourceCode", "name": "steps.js", "description": "Open source JavaScript library that counts steps in the browser and turns a walk into a distance and a direction. Works with plain JavaScript and React.", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/", "codeRepository": "https://github.com/opeoluwa-ogunlaja/steps.js", "programmingLanguage": ["TypeScript", "JavaScript"], "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Opeoluwa Ogunlaja"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "steps.js", "alternateName": "@opeoluwa-ogunlaja/steps", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, {"@type": "SoftwareSourceCode", "name": "steps.js", "description": "Open source JavaScript library that counts steps in the browser and turns a walk into a distance and a direction. Works with plain JavaScript and React.", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/", "codeRepository": "https://github.com/opeoluwa-ogunlaja/steps.js", "programmingLanguage": ["TypeScript", "JavaScript"], "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Opeoluwa Ogunlaja"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -142,10 +142,10 @@
 <p><a href="guide.html">Read the guide</a></p>
 </div>
 <div class="prose-block">
-<div class="code" data-title="Terminal"><pre><code class="sh">npm install stepsjs</code></pre></div>
+<div class="code" data-title="Terminal"><pre><code class="sh">npm install @opeoluwa-ogunlaja/steps</code></pre></div>
 <div class="code">
 <div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
-<pre><code class="js">import { createStepCounter } from 'stepsjs'
+<pre><code class="js">import { createStepCounter } from '@opeoluwa-ogunlaja/steps'
 
 const counter = createStepCounter()
 const button = document.querySelector('#walk')
@@ -164,7 +164,7 @@ button.addEventListener('click', async () =&gt; {
   counter.start()
 })</code></pre></div>
 <div class="variant" data-variant="react"><p class="variant-name">React</p>
-<pre><code class="js">import { useSteps } from 'stepsjs/react'
+<pre><code class="js">import { useSteps } from '@opeoluwa-ogunlaja/steps/react'
 
 export function Pacer() {
   const { status, steps, distance, requestPermission, start, stop } = useSteps()

@@ -48,7 +48,7 @@ Before the very first release, decide on the licence. `LICENSE` is a draft of MI
 
 ## Change the npm name
 
-npm may refuse `stepsjs` because it is close to `steps.js`, which is taken. One command moves everything to another name. The project is still called steps.js.
+The package is `@opeoluwa-ogunlaja/steps`, because `steps.js` is taken on npm. The project is still called steps.js. One command moves everything to another name:
 
 ```sh
 node scripts/rename.mjs @your-name/steps

@@ -12,7 +12,7 @@ A small JavaScript library that counts a person's steps in the browser and turns
 ## Install
 
 ```sh
-npm install stepsjs
+npm install @opeoluwa-ogunlaja/steps
 ```
 
 Or download [steps.min.js](https://opeoluwa-ogunlaja.github.io/steps.js/assets/steps.min.js), load it with a script tag and use the `Steps` global.
@@ -20,7 +20,7 @@ Or download [steps.min.js](https://opeoluwa-ogunlaja.github.io/steps.js/assets/s
 ## JavaScript
 
 ```js
-import { createStepCounter } from 'stepsjs'
+import { createStepCounter } from '@opeoluwa-ogunlaja/steps'
 
 const counter = createStepCounter()
 const button = document.querySelector('#walk')
@@ -44,7 +44,7 @@ button.addEventListener('click', async () => {
 ## React
 
 ```jsx
-import { useSteps } from 'stepsjs/react'
+import { useSteps } from '@opeoluwa-ogunlaja/steps/react'
 
 export function Pacer() {
   const { status, steps, distance, requestPermission, start, stop } = useSteps()

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { replayWalk, simulateWalk, type StepReason } from 'stepsjs'
-import { useSteps, useStride } from 'stepsjs/react'
+import { replayWalk, simulateWalk, type StepReason } from '@opeoluwa-ogunlaja/steps'
+import { useSteps, useStride } from '@opeoluwa-ogunlaja/steps/react'
 
 const MESSAGES: Record<StepReason, string> = {
   stopped: '',

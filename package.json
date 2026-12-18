@@ -1,5 +1,5 @@
 {
-  "name": "stepsjs",
+  "name": "@opeoluwa-ogunlaja/steps",
   "version": "0.1.0",
   "description": "Count steps in the browser and turn a walk into a distance and a direction, using the phone's motion sensor and compass.",
   "license": "MIT",

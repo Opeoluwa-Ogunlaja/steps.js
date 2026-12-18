@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the API. A change to the numbers that `estimateWalk` gives is always listed here, even when the API stays the same.
 
-## 0.1.0 (not released yet)
+## 0.1.0 (18 December 2026)
 
 The first version.
 

@@ -75,15 +75,15 @@
 <p class="lead">From an empty page to a measured walk. Every example is complete, and the Vanilla and React switch changes all of them at once.</p>
 
 <h2 id="install">Install</h2>
-<div class="code" data-title="Terminal"><pre><code class="sh">npm install stepsjs</code></pre></div>
-<p>The project is called steps.js and the package is called <code>stepsjs</code>. The core has no dependencies. The hooks need React 18 or later, and they live in <code>stepsjs/react</code>.</p>
+<div class="code" data-title="Terminal"><pre><code class="sh">npm install @opeoluwa-ogunlaja/steps</code></pre></div>
+<p>The project is called steps.js and the package is called <code>@opeoluwa-ogunlaja/steps</code>. The core has no dependencies. The hooks need React 18 or later, and they live in <code>@opeoluwa-ogunlaja/steps/react</code>.</p>
 <p>Two things have to be true before a phone will share its sensors. The page must use HTTPS, and on an iPhone the person has to tap something and then agree. See <a href="#phone">Testing on a phone</a> for how to do that while you develop.</p>
 
 <h2 id="first-walk">Your first walk</h2>
 <p>A counter holds one walk at a time. Ask for permission from a tap, start, and stop. Anything that changes arrives through <code>subscribe</code>, or as new values from the hook.</p>
 <div class="code">
 <div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
-<pre><code class="js">import { createStepCounter } from 'stepsjs'
+<pre><code class="js">import { createStepCounter } from '@opeoluwa-ogunlaja/steps'
 
 const counter = createStepCounter()
 const button = document.querySelector('#walk')
@@ -103,7 +103,7 @@ button.addEventListener('click', async () =&gt; {
   counter.start()
 })</code></pre></div>
 <div class="variant" data-variant="react"><p class="variant-name">React</p>
-<pre><code class="js">import { useSteps } from 'stepsjs/react'
+<pre><code class="js">import { useSteps } from '@opeoluwa-ogunlaja/steps/react'
 
 export function Pacer() {
   const { status, steps, distance, requestPermission, start, stop } = useSteps()
@@ -158,7 +158,7 @@ export function Pacer() {
 <p>Motion and compass are separate permissions. Counting steps only needs motion, so if someone refuses the compass they still get steps and distance, just no direction.</p>
 <div class="code">
 <div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
-<pre><code class="js">import { createStepCounter } from 'stepsjs'
+<pre><code class="js">import { createStepCounter } from '@opeoluwa-ogunlaja/steps'
 
 const counter = createStepCounter()
 const allow = document.querySelector('#allow')
@@ -174,7 +174,7 @@ allow.addEventListener('click', async () =&gt; {
     note.textContent = 'Counting steps without a direction.'
 })</code></pre></div>
 <div class="variant" data-variant="react"><p class="variant-name">React</p>
-<pre><code class="js">import { useSteps } from 'stepsjs/react'
+<pre><code class="js">import { useSteps } from '@opeoluwa-ogunlaja/steps/react'
 
 export function Permission() {
   const { permission, requestPermission, start } = useSteps()
@@ -214,7 +214,7 @@ export function Permission() {
 
 <div class="code">
 <div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
-<pre><code class="js">import { calibrateStride, createStepCounter, createStrideStore } from 'stepsjs'
+<pre><code class="js">import { calibrateStride, createStepCounter, createStrideStore } from '@opeoluwa-ogunlaja/steps'
 
 const stride = createStrideStore()
 const counter = createStepCounter({ k: stride.get()?.k })
@@ -239,7 +239,7 @@ button.addEventListener('click', async () =&gt; {
 })</code></pre></div>
 <div class="variant" data-variant="react"><p class="variant-name">React</p>
 <pre><code class="js">import { useState } from 'react'
-import { useSteps, useStride } from 'stepsjs/react'
+import { useSteps, useStride } from '@opeoluwa-ogunlaja/steps/react'
 
 export function SetStride() {
   const stride = useStride()
@@ -280,7 +280,7 @@ export function SetStride() {
 <p>Some browsers can’t tell which way north is. They only know how far the phone has turned since the page opened. A heading like that still gives the track its shape and the right straight-line distance, but it isn’t a compass direction. steps.js then leaves <code>bearing</code> as <code>null</code> and sets <code>result.direction</code> to <code>'relative'</code>.</p>
 <div class="code">
 <div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
-<pre><code class="js">import { createStepCounter } from 'stepsjs'
+<pre><code class="js">import { createStepCounter } from '@opeoluwa-ogunlaja/steps'
 
 const counter = createStepCounter()
 const direction = document.querySelector('#direction')
@@ -296,7 +296,7 @@ document.querySelector('#walk').addEventListener('click', async () =&gt; {
   counter.start()
 })</code></pre></div>
 <div class="variant" data-variant="react"><p class="variant-name">React</p>
-<pre><code class="js">import { useSteps } from 'stepsjs/react'
+<pre><code class="js">import { useSteps } from '@opeoluwa-ogunlaja/steps/react'
 
 export function Direction() {
   const { bearing, result, requestPermission, start } = useSteps()
@@ -345,7 +345,7 @@ export function Direction() {
 <p><code>tilt</code> is live during a walk. Outside a walk nothing listens, to save battery, so call <code>watchOrientation()</code> while the person is sighting the top. It returns a function that stops.</p>
 <div class="code">
 <div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
-<pre><code class="js">import { createStepCounter, sightedHeight } from 'stepsjs'
+<pre><code class="js">import { createStepCounter, sightedHeight } from '@opeoluwa-ogunlaja/steps'
 
 const counter = createStepCounter()
 const button = document.querySelector('#sight')
@@ -364,8 +364,8 @@ counter.subscribe(({ tilt }) =&gt; {
 })</code></pre></div>
 <div class="variant" data-variant="react"><p class="variant-name">React</p>
 <pre><code class="js">import { useEffect, useState } from 'react'
-import { sightedHeight } from 'stepsjs'
-import { useSteps } from 'stepsjs/react'
+import { sightedHeight } from '@opeoluwa-ogunlaja/steps'
+import { useSteps } from '@opeoluwa-ogunlaja/steps/react'
 
 export function Height({ distance = 12, eyeHeight = 1.6 }) {
   const { tilt, requestPermission, watchOrientation } = useSteps()
@@ -407,7 +407,7 @@ export function Height({ distance = 12, eyeHeight = 1.6 }) {
 </table></div>
 <div class="code">
 <div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
-<pre><code class="js">import { createStepCounter } from 'stepsjs'
+<pre><code class="js">import { createStepCounter } from '@opeoluwa-ogunlaja/steps'
 
 const MESSAGES = {
   'time-limit': 'That walk reached 5 minutes, so it ended by itself.',
@@ -430,7 +430,7 @@ counter.subscribe(explain)
 // Some problems are known before anyone taps anything.
 explain(counter.getSnapshot())</code></pre></div>
 <div class="variant" data-variant="react"><p class="variant-name">React</p>
-<pre><code class="js">import { useSteps } from 'stepsjs/react'
+<pre><code class="js">import { useSteps } from '@opeoluwa-ogunlaja/steps/react'
 
 const MESSAGES = {
   'time-limit': 'That walk reached 5 minutes, so it ended by itself.',
@@ -462,7 +462,7 @@ export function Walk() {
 
 <h2 id="recorded">Recorded and simulated walks</h2>
 <p>A counter can take its readings from somewhere other than the phone. That is how the demos on this site run on a computer, and it’s the easiest way to build and test your own page. The counter can’t tell the difference.</p>
-<div class="code" data-title="JavaScript"><pre><code class="js">import { createStepCounter, replayWalk, simulateWalk } from 'stepsjs'
+<div class="code" data-title="JavaScript"><pre><code class="js">import { createStepCounter, replayWalk, simulateWalk } from '@opeoluwa-ogunlaja/steps'
 
 const trace = simulateWalk({ steps: 20, cadence: 1.8, heading: 90 })
 const counter = createStepCounter({ source: replayWalk(trace) })
@@ -470,7 +470,7 @@ const counter = createStepCounter({ source: replayWalk(trace) })
 counter.subscribe(({ steps }) =&gt; console.log(steps))
 counter.start()</code></pre></div>
 <p>To keep a real walk, call <code>getSamples()</code> after it ends. You can save the readings as JSON, then replay them or work them out again later. The calculation also runs in Node and in web workers:</p>
-<div class="code" data-title="JavaScript"><pre><code class="js">import { estimateWalk, simulateWalk } from 'stepsjs'
+<div class="code" data-title="JavaScript"><pre><code class="js">import { estimateWalk, simulateWalk } from '@opeoluwa-ogunlaja/steps'
 
 // Use your own recording here: an array of { t, mag, heading }.
 const samples = simulateWalk({ steps: 12 })
