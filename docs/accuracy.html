@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accuracy and limits | steps.js</title>
+<meta name="description" content="What steps.js can and can’t measure, which browsers have been tested, how to help test it on real phones, and how it keeps sensor data private.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<link rel="canonical" href="https://opeoluwa-ogunlaja.github.io/steps.js/accuracy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="steps.js">
+<meta property="og:title" content="Accuracy and limits">
+<meta property="og:description" content="What steps.js can and can’t measure, which browsers have been tested, how to help test it on real phones, and how it keeps sensor data private.">
+<meta property="og:url" content="https://opeoluwa-ogunlaja.github.io/steps.js/accuracy.html">
+<meta property="og:image" content="https://opeoluwa-ogunlaja.github.io/steps.js/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A motion signal with each footfall marked, and the words: Count steps in the browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/atom+xml" title="steps.js blog" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "steps.js", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, {"@type": "ListItem", "position": 2, "name": "Accuracy and limits", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/accuracy.html"}]}, {"@type": "TechArticle", "headline": "Accuracy and limits", "description": "What steps.js can and can’t measure, which browsers have been tested, how to help test it on real phones, and how it keeps sensor data private.", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/accuracy.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "steps.js", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M1.5 12h6l3 5 5.5-13 5 11 2.5-3h9"/><circle cx="16" cy="4" r="3"/></svg>steps.js</a>
+<nav class="site-nav" id="site-nav" aria-label="Site">
+<ul>
+<li><a href="guide.html">Guide</a></li>
+<li><a href="api.html">API</a></li>
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="accuracy.html" aria-current="page">Accuracy</a></li>
+<li><a href="blog/index.html">Blog</a></li>
+<li><a data-repo href="https://github.com/opeoluwa-ogunlaja/steps.js">GitHub</a></li>
+</ul>
+</nav>
+<button class="icon-button theme-button" type="button" aria-label="Change the theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+<button class="icon-button menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+</header>
+<main id="main" class="wrap page with-toc">
+<nav class="toc" aria-label="On this page">
+<details open>
+<summary>On this page</summary>
+<ul>
+<li><a href="#limits">What to expect</a></li>
+<li><a href="#browsers">Browsers</a></li>
+<li><a href="#measure">Help measure it</a></li>
+<li><a href="#privacy">Privacy</a></li>
+</ul>
+</details>
+</nav>
+<div class="article">
+<h1>Accuracy and limits</h1>
+<p class="lead">steps.js has been tested on simulated walks. It has not yet been measured on real phones against a tape. Until it has, this site won’t give you an accuracy figure.</p>
+
+<h2 id="limits">What to expect</h2>
+<ul>
+<li><strong>Distance is a rough guess until you calibrate.</strong> Stride length differs a lot from person to person. <a href="guide.html#calibration">Set your stride</a> before you rely on a distance, and set it again if you change phone or hold it differently.</li>
+<li><strong>Shaking the phone can count as steps.</strong> The library sees pulses. It can’t tell a footfall from a wave of the hand.</li>
+<li><strong>Magnets and steel throw off the compass.</strong> Keep away from cars, railings, steel-framed buildings and magnetic phone cases. Step counts are not affected.</li>
+<li><strong>The direction is the phone’s, not yours.</strong> It assumes the top edge points where you walk. Hold the phone flat and straight ahead of you.</li>
+<li><strong>It only records while the page is open and the screen is on.</strong> Browsers stop sending readings when the screen locks or you switch tabs.</li>
+<li><strong>A slow, sudden start can add a step.</strong> If someone stands still and then sets off slowly but sharply, the average that removes gravity can react to the first dip before it comes. That can look like one more step.</li>
+<li><strong>Very slow or shuffling steps may be missed,</strong> because they barely move the phone.</li>
+</ul>
+<p>Use it to measure a walk. Don’t use it to count steps all day, and don’t use it for anything medical.</p>
+
+<h2 id="browsers">Browsers</h2>
+<p>“Tested” means somebody walked with it on a real device. “Expected to work” means the browser has the features that steps.js needs, and nobody has checked yet.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Browser</th><th scope="col">Tested</th><th scope="col">Expected to work</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><td>Safari on iPhone</td><td>Not yet</td><td>iOS 14 and later</td><td>Asks for permission. Its compass measures from north.</td></tr>
+<tr><td>Chrome on Android</td><td>Not yet</td><td>Yes</td><td>Usually doesn’t ask. Its compass measures from north on phones that have one.</td></tr>
+<tr><td>Firefox on Android</td><td>Not yet</td><td>Yes</td><td>On versions without an absolute compass, the track has a shape but no bearing.</td></tr>
+<tr><td>Samsung Internet</td><td>Not yet</td><td>Yes</td><td>Built on the same engine as Chrome.</td></tr>
+<tr><td>Browsers on a computer</td><td>Simulated walks only</td><td>Simulated walks only</td><td>They have the sensor features but usually no sensor. steps.js reports <code>no-signal</code> after 2 seconds.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="measure">Help measure it</h2>
+<p>The <a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/docs/field-test.md">field test</a> is a one-page plan for checking steps.js against a tape measure: which walks to do, how many times, and a table to fill in. If you have a phone and a tape, your results would be the most useful contribution this project could get.</p>
+<p>You can also use the <a href="index.html#demo">demo on the home page</a> to record a walk and save it as a file. <a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> explains how to turn that file into a test.</p>
+
+<h2 id="privacy">Privacy</h2>
+<p>steps.js works out everything on the device. The library makes no network requests, so sensor readings never leave the phone. A saved stride is kept in the browser’s own storage.</p>
+<p>This site works the same way. It has no analytics, no cookies and nothing loaded from other sites. Each page also carries a rule that makes the browser block any attempt to send data out.</p>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Sensor readings never leave your device. This site has no analytics, no cookies, and loads nothing from other sites.</p>
+<nav aria-label="Project">
+<ul>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CONTRIBUTING.md">Contribute</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/issues">Issues</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CHANGELOG.md">Changes</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/LICENSE">MIT licence</a></li>
+<li><a href="feed.xml">Feed</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

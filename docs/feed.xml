@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>steps.js blog</title>
+<subtitle>Short articles on how a phone measures a walk</subtitle>
+<link href="https://opeoluwa-ogunlaja.github.io/steps.js/blog/"/>
+<link rel="self" href="https://opeoluwa-ogunlaja.github.io/steps.js/feed.xml"/>
+<id>https://opeoluwa-ogunlaja.github.io/steps.js/blog/</id>
+<updated>2026-12-18T00:00:00Z</updated>
+<author><name>steps.js</name></author>
+<entry>
+<title>How a phone counts your steps</title>
+<link href="https://opeoluwa-ogunlaja.github.io/steps.js/blog/how-a-phone-counts-steps.html"/>
+<id>https://opeoluwa-ogunlaja.github.io/steps.js/blog/how-a-phone-counts-steps.html</id>
+<updated>2026-12-18T00:00:00Z</updated>
+<summary>How does a step counter work? A plain explanation of how a phone turns the shake of each footfall into a count, with pictures and no maths.</summary>
+</entry>
+<entry>
+<title>How to turn steps into metres</title>
+<link href="https://opeoluwa-ogunlaja.github.io/steps.js/blog/from-steps-to-metres.html"/>
+<id>https://opeoluwa-ogunlaja.github.io/steps.js/blog/from-steps-to-metres.html</id>
+<updated>2026-12-18T00:00:00Z</updated>
+<summary>Step length changes with every stride. See how a phone guesses it from the bounce in each step, and why walking ten measured metres makes it personal.</summary>
+</entry>
+<entry>
+<title>Which way did you walk? Dead reckoning with a phone</title>
+<link href="https://opeoluwa-ogunlaja.github.io/steps.js/blog/which-way-did-you-walk.html"/>
+<id>https://opeoluwa-ogunlaja.github.io/steps.js/blog/which-way-did-you-walk.html</id>
+<updated>2026-12-18T00:00:00Z</updated>
+<summary>How a phone draws a map of your walk from step lengths and a compass, why averaging directions goes wrong at north, and what throws it off.</summary>
+</entry>
+<entry>
+<title>devicemotion not working on iPhone? Four reasons</title>
+<link href="https://opeoluwa-ogunlaja.github.io/steps.js/blog/motion-sensors-on-iphone.html"/>
+<id>https://opeoluwa-ogunlaja.github.io/steps.js/blog/motion-sensors-on-iphone.html</id>
+<updated>2026-12-18T00:00:00Z</updated>
+<summary>Why a devicemotion listener works on Android and gets nothing on an iPhone: permission, taps, HTTPS and missing sensors, with code to fix each one.</summary>
+</entry>
+</feed>

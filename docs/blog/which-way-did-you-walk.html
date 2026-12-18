@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which way did you walk? Dead reckoning with a phone | steps.js</title>
+<meta name="description" content="How a phone draws a map of your walk from step lengths and a compass, why averaging directions goes wrong at north, and what throws it off.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<link rel="canonical" href="https://opeoluwa-ogunlaja.github.io/steps.js/blog/which-way-did-you-walk.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="steps.js">
+<meta property="og:title" content="Which way did you walk? Dead reckoning with a phone">
+<meta property="og:description" content="How a phone draws a map of your walk from step lengths and a compass, why averaging directions goes wrong at north, and what throws it off.">
+<meta property="og:url" content="https://opeoluwa-ogunlaja.github.io/steps.js/blog/which-way-did-you-walk.html">
+<meta property="og:image" content="https://opeoluwa-ogunlaja.github.io/steps.js/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A motion signal with each footfall marked, and the words: Count steps in the browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-18">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="alternate" type="application/atom+xml" title="steps.js blog" href="../feed.xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/js/theme.js"></script>
+<script type="module" src="../assets/js/site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "steps.js", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/blog/"}, {"@type": "ListItem", "position": 3, "name": "Which way did you walk?", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/blog/which-way-did-you-walk.html"}]}, {"@type": "BlogPosting", "headline": "Which way did you walk? Dead reckoning with a phone", "description": "How a phone draws a map of your walk from step lengths and a compass, why averaging directions goes wrong at north, and what throws it off.", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/blog/which-way-did-you-walk.html", "image": "https://opeoluwa-ogunlaja.github.io/steps.js/assets/img/share.png", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "en", "author": {"@type": "Organization", "name": "steps.js", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, "publisher": {"@type": "Organization", "name": "steps.js", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="../index.html"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M1.5 12h6l3 5 5.5-13 5 11 2.5-3h9"/><circle cx="16" cy="4" r="3"/></svg>steps.js</a>
+<nav class="site-nav" id="site-nav" aria-label="Site">
+<ul>
+<li><a href="../guide.html">Guide</a></li>
+<li><a href="../api.html">API</a></li>
+<li><a href="../how-it-works.html">How it works</a></li>
+<li><a href="../accuracy.html">Accuracy</a></li>
+<li><a href="../blog/index.html" aria-current="true">Blog</a></li>
+<li><a data-repo href="https://github.com/opeoluwa-ogunlaja/steps.js">GitHub</a></li>
+</ul>
+</nav>
+<button class="icon-button theme-button" type="button" aria-label="Change the theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+<button class="icon-button menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+</header>
+<main id="main" class="wrap page">
+<article class="article">
+<h1>Which way did you walk?</h1>
+<p class="date"><time datetime="2026-12-18">18 December 2026</time></p>
+<p class="lead">Sailors once crossed oceans without knowing where they were. They knew their speed, their direction and the time, and they drew a line on a chart. Your phone can do the same for a walk across a car park.</p>
+
+<h2 id="reckoning">One step at a time</h2>
+<p>The sailors called it dead reckoning. The walking version goes like this. You take a step. The phone knows <a href="from-steps-to-metres.html">roughly how long it was</a>, and the compass knows which way the phone was pointing. Draw a short line that long, in that direction. Then do the same for the next step, starting where the last one ended.</p>
+<p>After a few dozen steps you have a map of where you went. No satellites are involved, so it works indoors too.</p>
+<figure class="figure-track">
+<!-- gen:track --><svg class="track" viewBox="0 0 200 200" role="img" aria-label="A walk with one corner, seen from above. 18.3 metres walked, 13.3 metres in a straight line.">
+<path class="straight" d="M30.0 158.1L170.0 61.4"/><path class="line" d="M30.0 158.1L32.9 150.2L36.0 141.6L39.5 132.3L42.9 123.1L46.3 113.7L49.8 104.3L53.3 94.9L56.7 85.6L59.9 76.5L63.3 67.2L66.6 57.9L69.8 48.7L73.2 39.2L76.6 29.9L86.5 30.7L96.2 34.3L105.6 37.7L114.8 41.1L124.3 44.7L133.9 48.2L143.4 51.7L153.1 55.2L162.0 58.4L170.0 61.4"/>
+<circle class="foot" cx="32.9" cy="150.2" r="2.5"/><circle class="foot" cx="36.0" cy="141.6" r="2.5"/><circle class="foot" cx="39.5" cy="132.3" r="2.5"/><circle class="foot" cx="42.9" cy="123.1" r="2.5"/><circle class="foot" cx="46.3" cy="113.7" r="2.5"/><circle class="foot" cx="49.8" cy="104.3" r="2.5"/><circle class="foot" cx="53.3" cy="94.9" r="2.5"/><circle class="foot" cx="56.7" cy="85.6" r="2.5"/><circle class="foot" cx="59.9" cy="76.5" r="2.5"/><circle class="foot" cx="63.3" cy="67.2" r="2.5"/><circle class="foot" cx="66.6" cy="57.9" r="2.5"/><circle class="foot" cx="69.8" cy="48.7" r="2.5"/><circle class="foot" cx="73.2" cy="39.2" r="2.5"/><circle class="foot" cx="76.6" cy="29.9" r="2.5"/><circle class="foot" cx="86.5" cy="30.7" r="2.5"/><circle class="foot" cx="96.2" cy="34.3" r="2.5"/><circle class="foot" cx="105.6" cy="37.7" r="2.5"/><circle class="foot" cx="114.8" cy="41.1" r="2.5"/><circle class="foot" cx="124.3" cy="44.7" r="2.5"/><circle class="foot" cx="133.9" cy="48.2" r="2.5"/><circle class="foot" cx="143.4" cy="51.7" r="2.5"/><circle class="foot" cx="153.1" cy="55.2" r="2.5"/><circle class="foot" cx="162.0" cy="58.4" r="2.5"/><circle class="foot" cx="170.0" cy="61.4" r="2.5"/><circle class="start" cx="30.0" cy="158.1" r="4.5"/>
+<path class="bar" d="M8 190h25.7"/><text x="8" y="183">2 m</text><path d="M188 8l5 13-5-3-5 3z" fill="currentColor"/><text x="188" y="33" text-anchor="middle">N</text>
+</svg><!-- /gen -->
+<figcaption>A simulated walk with one corner. Each dot is a step. The dashed line runs straight from start to end.</figcaption>
+</figure>
+
+<h2 id="two">Two kinds of distance</h2>
+<p>The map gives you two answers. One is how far you walked, every twist included. The other is how far you ended up from where you began. If you want to know how long a wall is and you had to step around a parked bike, the second is the one to trust. The detour cancels out.</p>
+<p>Walk out and straight back, and the first number keeps growing while the second returns to nearly nothing.</p>
+
+<h2 id="north">The trap at north</h2>
+<p>A compass goes from 0 to 360 degrees, and north is both. Suppose you are walking almost exactly north, and the readings wobble between 359 and 1. Average them in the usual way and you get 180, which is south. Your map would show you walking backwards.</p>
+<p>The fix is to stop averaging numbers and start averaging arrows. Draw each reading as a small arrow, lay the arrows end to end, and see where you finish. An arrow a little left of north and an arrow a little right of north lead you north, as they should. This is called a circular mean, and any code that averages directions needs one.</p>
+
+<h2 id="which-north">Does your phone know where north is?</h2>
+<p>Not always. Some browsers only report how far the phone has turned since the page opened. That is still useful, because your map keeps the right shape and the right size. It may just be rotated. You can trust the straight-line distance, but you can’t say “I walked east”.</p>
+<p>steps.js keeps the two apart. If it doesn’t know where north is, it draws the track and leaves the direction blank.</p>
+
+<h2 id="wrong">What throws it off</h2>
+<ul>
+<li><strong>Metal and magnets.</strong> A compass feels the Earth’s faint magnetic field. A car, a steel door or a magnetic phone case nearby is much stronger.</li>
+<li><strong>How you hold the phone.</strong> The compass knows where the phone points, not where you walk. Keep the top edge pointing ahead of you.</li>
+<li><strong>Time.</strong> Each step adds a little error, and dead reckoning never gets a chance to correct itself. It is good for a short walk and poor for a long one.</li>
+</ul>
+
+<h2 id="more">Try it</h2>
+<p>The <a href="../index.html#demo">demo on the home page</a> draws the map as it goes. Pick “Out and back” and watch the big number climb, then fall. To use this in your own page, see <a href="../guide.html#direction">Direction</a> in the guide.</p>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Sensor readings never leave your device. This site has no analytics, no cookies, and loads nothing from other sites.</p>
+<nav aria-label="Project">
+<ul>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CONTRIBUTING.md">Contribute</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/issues">Issues</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CHANGELOG.md">Changes</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/LICENSE">MIT licence</a></li>
+<li><a href="../feed.xml">Feed</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

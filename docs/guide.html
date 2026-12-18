@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide: count steps with JavaScript or React | steps.js</title>
+<meta name="description" content="Add a pedometer to a web page. Permissions, stride calibration, direction, heights and every failure state, with examples in vanilla JavaScript and React.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<link rel="canonical" href="https://opeoluwa-ogunlaja.github.io/steps.js/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="steps.js">
+<meta property="og:title" content="Guide: count steps with JavaScript or React">
+<meta property="og:description" content="Add a pedometer to a web page. Permissions, stride calibration, direction, heights and every failure state, with examples in vanilla JavaScript and React.">
+<meta property="og:url" content="https://opeoluwa-ogunlaja.github.io/steps.js/guide.html">
+<meta property="og:image" content="https://opeoluwa-ogunlaja.github.io/steps.js/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A motion signal with each footfall marked, and the words: Count steps in the browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/atom+xml" title="steps.js blog" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/site.js"></script>
+<script defer src="assets/steps.min.js"></script>
+<script type="module" src="assets/js/demo-measure.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "steps.js", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, {"@type": "ListItem", "position": 2, "name": "Guide", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/guide.html"}]}, {"@type": "TechArticle", "headline": "Guide: count steps with JavaScript or React", "description": "Add a pedometer to a web page. Permissions, stride calibration, direction, heights and every failure state, with examples in vanilla JavaScript and React.", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/guide.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "steps.js", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M1.5 12h6l3 5 5.5-13 5 11 2.5-3h9"/><circle cx="16" cy="4" r="3"/></svg>steps.js</a>
+<nav class="site-nav" id="site-nav" aria-label="Site">
+<ul>
+<li><a href="guide.html" aria-current="page">Guide</a></li>
+<li><a href="api.html">API</a></li>
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="accuracy.html">Accuracy</a></li>
+<li><a href="blog/index.html">Blog</a></li>
+<li><a data-repo href="https://github.com/opeoluwa-ogunlaja/steps.js">GitHub</a></li>
+</ul>
+</nav>
+<button class="icon-button theme-button" type="button" aria-label="Change the theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+<button class="icon-button menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+</header>
+<main id="main" class="wrap page with-toc">
+<nav class="toc" aria-label="On this page">
+<details open>
+<summary>On this page</summary>
+<ul>
+<li><a href="#install">Install</a></li>
+<li><a href="#first-walk">Your first walk</a></li>
+<li><a href="#script-tag">With a script tag</a></li>
+<li><a href="#permission">Permission</a></li>
+<li><a href="#calibration">Set the stride</a></li>
+<li><a href="#direction">Direction</a></li>
+<li><a href="#height">Measure a height</a></li>
+<li><a href="#problems">When something goes wrong</a></li>
+<li><a href="#interrupted">Hidden pages and locked screens</a></li>
+<li><a href="#recorded">Recorded and simulated walks</a></li>
+<li><a href="#server">Server rendering</a></li>
+<li><a href="#phone">Testing on a phone</a></li>
+</ul>
+</details>
+</nav>
+<div class="article">
+<h1>Guide</h1>
+<p class="lead">From an empty page to a measured walk. Every example is complete, and the Vanilla and React switch changes all of them at once.</p>
+
+<h2 id="install">Install</h2>
+<div class="code" data-title="Terminal"><pre><code class="sh">npm install stepsjs</code></pre></div>
+<p>The project is called steps.js and the package is called <code>stepsjs</code>. The core has no dependencies. The hooks need React 18 or later, and they live in <code>stepsjs/react</code>.</p>
+<p>Two things have to be true before a phone will share its sensors. The page must use HTTPS, and on an iPhone the person has to tap something and then agree. See <a href="#phone">Testing on a phone</a> for how to do that while you develop.</p>
+
+<h2 id="first-walk">Your first walk</h2>
+<p>A counter holds one walk at a time. Ask for permission from a tap, start, and stop. Anything that changes arrives through <code>subscribe</code>, or as new values from the hook.</p>
+<div class="code">
+<div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
+<pre><code class="js">import { createStepCounter } from 'stepsjs'
+
+const counter = createStepCounter()
+const button = document.querySelector('#walk')
+const result = document.querySelector('#result')
+
+counter.subscribe(({ status, steps, distance }) =&gt; {
+  button.textContent = status === 'walking' ? 'Stop' : 'Start walking'
+  result.textContent = `${steps} steps, ${distance.toFixed(1)} m`
+})
+
+button.addEventListener('click', async () =&gt; {
+  if (counter.getSnapshot().status === 'walking') {
+    counter.stop()
+    return
+  }
+  await counter.requestPermission()
+  counter.start()
+})</code></pre></div>
+<div class="variant" data-variant="react"><p class="variant-name">React</p>
+<pre><code class="js">import { useSteps } from 'stepsjs/react'
+
+export function Pacer() {
+  const { status, steps, distance, requestPermission, start, stop } = useSteps()
+
+  const walk = async () =&gt; {
+    await requestPermission()
+    start()
+  }
+
+  return (
+    &lt;&gt;
+      &lt;button onClick={status === 'walking' ? stop : walk}&gt;
+        {status === 'walking' ? 'Stop' : 'Start walking'}
+      &lt;/button&gt;
+      &lt;p&gt;
+        {steps} steps, {distance.toFixed(1)} m
+      &lt;/p&gt;
+    &lt;/&gt;
+  )
+}</code></pre></div>
+</div>
+<p><code>distance</code> is the straight line from start to end. <code>path</code> is the distance walked, which is longer if the person turned a corner.</p>
+<p>The hook cleans up after itself when the component goes away. In plain JavaScript, call <code>counter.destroy()</code> when you are finished with it.</p>
+
+<h2 id="script-tag">With a script tag</h2>
+<p>No build tools? Copy <a href="assets/steps.min.js" download>steps.min.js</a> next to your page. It is also inside the npm package, in <code>dist</code>. Everything is then on one global called <code>Steps</code>.</p>
+<div class="code" data-title="index.html"><pre><code class="html">&lt;!doctype html&gt;
+&lt;meta name="viewport" content="width=device-width"&gt;
+&lt;title&gt;Count my steps&lt;/title&gt;
+
+&lt;button id="walk"&gt;Start&lt;/button&gt;
+&lt;p id="result"&gt;0 steps&lt;/p&gt;
+
+&lt;script src="steps.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const counter = Steps.createStepCounter()
+
+  counter.subscribe(({ steps, distance }) =&gt; {
+    document.querySelector('#result').textContent =
+      `${steps} steps, ${distance.toFixed(1)} m`
+  })
+
+  document.querySelector('#walk').addEventListener('click', async () =&gt; {
+    await counter.requestPermission()
+    counter.start()
+  })
+&lt;/script&gt;</code></pre></div>
+
+<h2 id="permission">Permission</h2>
+<p>iPhones ask the person before a page can read motion. Other browsers may answer straight away without asking, or have nothing to ask. <code>requestPermission()</code> is safe to call everywhere, so you don’t need to find out which one you’re on.</p>
+<p>Call it directly from a click or tap. Safari ignores the request if anything else is awaited first, such as a <code>fetch</code>.</p>
+<p>Motion and compass are separate permissions. Counting steps only needs motion, so if someone refuses the compass they still get steps and distance, just no direction.</p>
+<div class="code">
+<div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
+<pre><code class="js">import { createStepCounter } from 'stepsjs'
+
+const counter = createStepCounter()
+const allow = document.querySelector('#allow')
+const note = document.querySelector('#note')
+
+// 'prompt' means the browser has to be asked, from a tap.
+allow.hidden = counter.getSnapshot().permission.motion !== 'prompt'
+
+allow.addEventListener('click', async () =&gt; {
+  const { motion, compass } = await counter.requestPermission()
+  allow.hidden = motion === 'granted'
+  if (motion === 'granted' &amp;&amp; compass === 'denied')
+    note.textContent = 'Counting steps without a direction.'
+})</code></pre></div>
+<div class="variant" data-variant="react"><p class="variant-name">React</p>
+<pre><code class="js">import { useSteps } from 'stepsjs/react'
+
+export function Permission() {
+  const { permission, requestPermission, start } = useSteps()
+
+  // 'prompt' means the browser has to be asked, from a tap.
+  if (permission.motion === 'prompt')
+    return &lt;button onClick={requestPermission}&gt;Allow motion sensors&lt;/button&gt;
+
+  return (
+    &lt;&gt;
+      &lt;button onClick={start}&gt;Start walking&lt;/button&gt;
+      {permission.compass === 'denied' &amp;&amp; &lt;p&gt;Counting steps without a direction.&lt;/p&gt;}
+    &lt;/&gt;
+  )
+}</code></pre></div>
+</div>
+
+<h2 id="calibration">Set the stride</h2>
+<p>Out of the box, distances are a rough guess, because people’s strides differ so much. Setting the stride replaces that guess with a number measured from you. Measure out a distance with a tape, ten metres or more if you can. Walk it at your normal pace, and steps.js works out your stride constant, <code>k</code>.</p>
+<p>A stride belongs to one person holding one phone. If someone else uses the phone, or the same person changes phone, set it again.</p>
+
+<div class="demo needs-js" id="stride-demo">
+<h3 id="try-stride">Try it: set your stride</h3>
+<ol>
+<li><label class="field"><span>Measure out a distance and type it here, in metres</span>
+<input type="number" data-ref="metres" value="10" min="1" step="0.1" inputmode="decimal"></label></li>
+<li><p>Stand at one end, start, walk to the other end, then stop.</p>
+<div class="row"><button class="button" type="button" data-ref="walk">Start walking</button>
+<p class="demo-live" data-ref="steps">0 steps</p></div>
+<label class="check"><input type="checkbox" data-ref="simulated"> Use a simulated walk</label>
+<p role="status" data-ref="message"></p></li>
+<li><p role="status" data-ref="result">Your stride will show here.</p>
+<button class="button" type="button" data-ref="save" hidden>Save this stride</button></li>
+</ol>
+<div class="row"><p data-ref="saved"></p><button class="button quiet" type="button" data-ref="forget" hidden>Forget it</button></div>
+</div>
+
+<div class="code">
+<div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
+<pre><code class="js">import { calibrateStride, createStepCounter, createStrideStore } from 'stepsjs'
+
+const stride = createStrideStore()
+const counter = createStepCounter({ k: stride.get()?.k })
+const button = document.querySelector('#walk')
+const note = document.querySelector('#note')
+
+button.addEventListener('click', async () =&gt; {
+  if (counter.getSnapshot().status !== 'walking') {
+    await counter.requestPermission()
+    counter.start()
+    return
+  }
+  // They have just walked 10 measured metres.
+  const calibration = calibrateStride(counter.stop(), 10)
+  if (!calibration) {
+    note.textContent = 'That walk can’t set your stride. Walk all 10 metres and try again.'
+    return
+  }
+  stride.save(calibration)
+  counter.setOptions({ k: calibration.k })
+  note.textContent = `Stride set from ${calibration.steps} steps.`
+})</code></pre></div>
+<div class="variant" data-variant="react"><p class="variant-name">React</p>
+<pre><code class="js">import { useState } from 'react'
+import { useSteps, useStride } from 'stepsjs/react'
+
+export function SetStride() {
+  const stride = useStride()
+  const { status, requestPermission, start, stop } = useSteps({ k: stride.k })
+  const [note, setNote] = useState('')
+
+  const begin = async () =&gt; {
+    await requestPermission()
+    start()
+  }
+
+  // They have just walked 10 measured metres.
+  const finish = () =&gt; {
+    const calibration = stride.calibrate(stop(), 10)
+    if (calibration) stride.save(calibration)
+    setNote(
+      calibration
+        ? `Stride set from ${calibration.steps} steps.`
+        : 'That walk can’t set your stride. Walk all 10 metres and try again.'
+    )
+  }
+
+  return (
+    &lt;&gt;
+      &lt;button onClick={status === 'walking' ? finish : begin}&gt;
+        {status === 'walking' ? 'I’m at the mark' : 'Start walking'}
+      &lt;/button&gt;
+      &lt;p&gt;{note}&lt;/p&gt;
+    &lt;/&gt;
+  )
+}</code></pre></div>
+</div>
+<p>A walk can’t set a stride if it has fewer than 4 steps, if readings stopped part way, or if it gives a <code>k</code> outside 0.25 to 0.95. Then <code>calibrateStride</code> returns <code>null</code>.</p>
+<p>Strides are kept in <code>localStorage</code>. To keep them somewhere else, or to keep one for each person, see <a href="api.html#createStrideStore">createStrideStore</a>.</p>
+
+<h2 id="direction">Direction</h2>
+<p><code>bearing</code> is the direction from start to end in degrees: 0 is north, 90 is east. It assumes the phone’s top edge points where the person walks, so ask them to hold it flat in front of them.</p>
+<p>Some browsers can’t tell which way north is. They only know how far the phone has turned since the page opened. A heading like that still gives the track its shape and the right straight-line distance, but it isn’t a compass direction. steps.js then leaves <code>bearing</code> as <code>null</code> and sets <code>result.direction</code> to <code>'relative'</code>.</p>
+<div class="code">
+<div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
+<pre><code class="js">import { createStepCounter } from 'stepsjs'
+
+const counter = createStepCounter()
+const direction = document.querySelector('#direction')
+
+counter.subscribe(({ bearing, result }) =&gt; {
+  if (bearing !== null) direction.textContent = `${Math.round(bearing) % 360}°`
+  else if (result.direction === 'relative') direction.textContent = 'North unknown'
+  else direction.textContent = 'No compass'
+})
+
+document.querySelector('#walk').addEventListener('click', async () =&gt; {
+  await counter.requestPermission()
+  counter.start()
+})</code></pre></div>
+<div class="variant" data-variant="react"><p class="variant-name">React</p>
+<pre><code class="js">import { useSteps } from 'stepsjs/react'
+
+export function Direction() {
+  const { bearing, result, requestPermission, start } = useSteps()
+
+  const walk = async () =&gt; {
+    await requestPermission()
+    start()
+  }
+
+  let text = 'No compass'
+  if (bearing !== null) text = `${Math.round(bearing) % 360}°`
+  else if (result.direction === 'relative') text = 'North unknown'
+
+  return (
+    &lt;&gt;
+      &lt;button onClick={walk}&gt;Start walking&lt;/button&gt;
+      &lt;p&gt;{text}&lt;/p&gt;
+    &lt;/&gt;
+  )
+}</code></pre></div>
+</div>
+<p>Don’t need a direction? Pass <code>compass: false</code> and the compass is never asked for or switched on.</p>
+
+<h2 id="height">Measure a height</h2>
+<p>With a distance and an angle you can measure something you can’t reach. Pace back from the foot of a wall or a tree, then tilt the phone until its long edge points at the top. This assumes the ground is level.</p>
+
+<div class="demo needs-js" id="height-demo">
+<h3 id="try-height">Try it: measure a height</h3>
+<ol>
+<li><p>Stand at the foot, pace back, then stop. Or type a distance.</p>
+<div class="row"><button class="button" type="button" data-ref="walk">Pace it</button>
+<p class="demo-live" data-ref="steps">0 steps</p>
+<label class="field"><span>Distance, m</span><input type="number" data-ref="distance" min="0" step="0.1" inputmode="decimal"></label></div>
+<label class="check"><input type="checkbox" data-ref="simulated"> Use a simulated walk</label>
+<p role="status" data-ref="message"></p></li>
+<li><p>Hold the phone at eye level with the screen facing up. Tilt it until its long edge points at the top.</p>
+<div class="row"><button class="button" type="button" data-ref="sight">Sight the top</button>
+<p class="demo-live" data-ref="tilt">···</p>
+<label class="field"><span>Angle, degrees</span><input type="number" data-ref="angle" min="0" max="90" step="1" inputmode="decimal"></label></div></li>
+<li><label class="field"><span>Height of your eyes, m</span><input type="number" data-ref="eye" value="1.6" min="0" step="0.1" inputmode="decimal"></label></li>
+</ol>
+<p>Height: <span class="demo-live" data-ref="height">···</span></p>
+<p role="status" data-ref="advice"></p>
+</div>
+
+<p><code>tilt</code> is live during a walk. Outside a walk nothing listens, to save battery, so call <code>watchOrientation()</code> while the person is sighting the top. It returns a function that stops.</p>
+<div class="code">
+<div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
+<pre><code class="js">import { createStepCounter, sightedHeight } from 'stepsjs'
+
+const counter = createStepCounter()
+const button = document.querySelector('#sight')
+const output = document.querySelector('#height')
+const distance = 12 // paced back from the foot, in metres
+const eyeHeight = 1.6
+
+button.addEventListener('click', async () =&gt; {
+  await counter.requestPermission()
+  counter.watchOrientation()
+})
+
+counter.subscribe(({ tilt }) =&gt; {
+  const height = tilt === null ? null : sightedHeight(distance, tilt, eyeHeight)
+  output.textContent = height === null ? 'Tilt the phone' : `${height.toFixed(1)} m`
+})</code></pre></div>
+<div class="variant" data-variant="react"><p class="variant-name">React</p>
+<pre><code class="js">import { useEffect, useState } from 'react'
+import { sightedHeight } from 'stepsjs'
+import { useSteps } from 'stepsjs/react'
+
+export function Height({ distance = 12, eyeHeight = 1.6 }) {
+  const { tilt, requestPermission, watchOrientation } = useSteps()
+  const [sighting, setSighting] = useState(false)
+
+  useEffect(() =&gt; {
+    if (sighting) return watchOrientation()
+  }, [sighting, watchOrientation])
+
+  const sight = async () =&gt; {
+    await requestPermission()
+    setSighting(true)
+  }
+
+  const height = tilt === null ? null : sightedHeight(distance, tilt, eyeHeight)
+  return (
+    &lt;&gt;
+      &lt;button onClick={sight}&gt;Sight the top&lt;/button&gt;
+      &lt;p&gt;{height === null ? 'Tilt the phone' : `${height.toFixed(1)} m`}&lt;/p&gt;
+    &lt;/&gt;
+  )
+}</code></pre></div>
+</div>
+<p><code>sightedHeight</code> returns <code>null</code> below 3 degrees and above 80, where a small wobble would change the answer a lot.</p>
+
+<h2 id="problems">When something goes wrong</h2>
+<p>A refused permission or a missing sensor is normal, so steps.js doesn’t throw. It tells you in <code>reason</code>. Always show something, because a counter stuck at zero with no explanation looks broken.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">reason</th><th scope="col">What happened</th><th scope="col">What to tell the person</th></tr></thead>
+<tbody>
+<tr><td><code>stopped</code></td><td>You called <code>stop()</code>.</td><td>Show the result.</td></tr>
+<tr><td><code>time-limit</code></td><td>The walk reached <code>maxDuration</code>, which is 5 minutes unless you change it.</td><td>The walk ended by itself. The result is still there.</td></tr>
+<tr><td><code>no-signal</code></td><td>No reading arrived within 2 seconds. Computers do this, because they have the feature but no sensor.</td><td>This device has no motion sensor. Try a phone.</td></tr>
+<tr><td><code>needs-permission</code></td><td><code>start()</code> was called before <code>requestPermission()</code>, or the request didn’t come from a tap.</td><td>Show the button that asks.</td></tr>
+<tr><td><code>denied</code></td><td>The person refused motion access.</td><td>Open the page again in a new tab and choose Allow.</td></tr>
+<tr><td><code>unsupported</code></td><td>The browser has no motion sensor feature at all.</td><td>Use Safari or Chrome on a phone.</td></tr>
+<tr><td><code>insecure</code></td><td>The page isn’t on HTTPS.</td><td>This one is yours to fix, not theirs.</td></tr>
+</tbody>
+</table></div>
+<div class="code">
+<div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
+<pre><code class="js">import { createStepCounter } from 'stepsjs'
+
+const MESSAGES = {
+  'time-limit': 'That walk reached 5 minutes, so it ended by itself.',
+  'no-signal': 'This device has no motion sensor. Try a phone.',
+  'needs-permission': 'Tap the button to allow motion sensors.',
+  denied: 'Motion access was refused. Open this page in a new tab and choose Allow.',
+  unsupported: 'This browser can’t count steps. Try Safari or Chrome on a phone.',
+  insecure: 'This page needs HTTPS before it can read motion sensors.'
+}
+
+const counter = createStepCounter()
+const note = document.querySelector('#note')
+
+const explain = ({ reason, interrupted }) =&gt; {
+  note.textContent =
+    MESSAGES[reason] ?? (interrupted ? 'Some steps may be missing. Keep the screen on.' : '')
+}
+
+counter.subscribe(explain)
+// Some problems are known before anyone taps anything.
+explain(counter.getSnapshot())</code></pre></div>
+<div class="variant" data-variant="react"><p class="variant-name">React</p>
+<pre><code class="js">import { useSteps } from 'stepsjs/react'
+
+const MESSAGES = {
+  'time-limit': 'That walk reached 5 minutes, so it ended by itself.',
+  'no-signal': 'This device has no motion sensor. Try a phone.',
+  'needs-permission': 'Tap the button to allow motion sensors.',
+  denied: 'Motion access was refused. Open this page in a new tab and choose Allow.',
+  unsupported: 'This browser can’t count steps. Try Safari or Chrome on a phone.',
+  insecure: 'This page needs HTTPS before it can read motion sensors.'
+}
+
+export function Walk() {
+  const { reason, interrupted, start } = useSteps()
+  const note =
+    MESSAGES[reason] ?? (interrupted ? 'Some steps may be missing. Keep the screen on.' : '')
+
+  return (
+    &lt;&gt;
+      &lt;button onClick={start}&gt;Start walking&lt;/button&gt;
+      &lt;p role="status"&gt;{note}&lt;/p&gt;
+    &lt;/&gt;
+  )
+}</code></pre></div>
+</div>
+<p>steps.js throws only when the code calling it has a mistake, such as a negative <code>k</code>. The message says how to fix it.</p>
+
+<h2 id="interrupted">Hidden pages and locked screens</h2>
+<p>Browsers stop sending readings when the screen locks or the person switches tabs. steps.js notices, sets <code>interrupted</code> to <code>true</code>, and doesn’t invent steps to fill the gap. It can’t know how many were missed, so tell the person and offer to walk it again.</p>
+<p>Pass <code>wakeLock: true</code> to ask the browser to keep the screen on during a walk. Where that isn’t supported, nothing happens and the walk carries on.</p>
+
+<h2 id="recorded">Recorded and simulated walks</h2>
+<p>A counter can take its readings from somewhere other than the phone. That is how the demos on this site run on a computer, and it’s the easiest way to build and test your own page. The counter can’t tell the difference.</p>
+<div class="code" data-title="JavaScript"><pre><code class="js">import { createStepCounter, replayWalk, simulateWalk } from 'stepsjs'
+
+const trace = simulateWalk({ steps: 20, cadence: 1.8, heading: 90 })
+const counter = createStepCounter({ source: replayWalk(trace) })
+
+counter.subscribe(({ steps }) =&gt; console.log(steps))
+counter.start()</code></pre></div>
+<p>To keep a real walk, call <code>getSamples()</code> after it ends. You can save the readings as JSON, then replay them or work them out again later. The calculation also runs in Node and in web workers:</p>
+<div class="code" data-title="JavaScript"><pre><code class="js">import { estimateWalk, simulateWalk } from 'stepsjs'
+
+// Use your own recording here: an array of { t, mag, heading }.
+const samples = simulateWalk({ steps: 12 })
+
+const walk = estimateWalk(samples, { k: 0.48 })
+console.log(`${walk.steps.length} steps, ${walk.straight.toFixed(1)} m`)</code></pre></div>
+
+<h2 id="server">Server rendering</h2>
+<p>Both hooks render on a server without touching <code>window</code>. The server shows zero steps, a permission of <code>unknown</code> and the default stride. The real values appear once the page runs in a browser. The React entry is marked <code>'use client'</code>, so it works in frameworks that use server components.</p>
+
+<h2 id="phone">Testing on a phone</h2>
+<p>A phone won’t share its sensors with <code>http://192.168…</code>, so your usual development address reports <code>insecure</code>. Two ways around that:</p>
+<ul>
+<li>Serve HTTPS with a certificate your computer makes. With Vite, add the <code>@vitejs/plugin-basic-ssl</code> plugin and run <code>vite --host</code>. The phone will show a warning that you can accept.</li>
+<li>Put the page on any host that gives you HTTPS, such as GitHub Pages.</li>
+</ul>
+<p>The <a href="https://github.com/opeoluwa-ogunlaja/steps.js/tree/main/examples/react">React example</a> is already set up this way.</p>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Sensor readings never leave your device. This site has no analytics, no cookies, and loads nothing from other sites.</p>
+<nav aria-label="Project">
+<ul>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CONTRIBUTING.md">Contribute</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/issues">Issues</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CHANGELOG.md">Changes</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/LICENSE">MIT licence</a></li>
+<li><a href="feed.xml">Feed</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

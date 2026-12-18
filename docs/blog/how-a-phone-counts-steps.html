@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a phone counts your steps | steps.js</title>
+<meta name="description" content="How does a step counter work? A plain explanation of how a phone turns the shake of each footfall into a count, with pictures and no maths.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<link rel="canonical" href="https://opeoluwa-ogunlaja.github.io/steps.js/blog/how-a-phone-counts-steps.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="steps.js">
+<meta property="og:title" content="How a phone counts your steps">
+<meta property="og:description" content="How does a step counter work? A plain explanation of how a phone turns the shake of each footfall into a count, with pictures and no maths.">
+<meta property="og:url" content="https://opeoluwa-ogunlaja.github.io/steps.js/blog/how-a-phone-counts-steps.html">
+<meta property="og:image" content="https://opeoluwa-ogunlaja.github.io/steps.js/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A motion signal with each footfall marked, and the words: Count steps in the browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-18">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="alternate" type="application/atom+xml" title="steps.js blog" href="../feed.xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/js/theme.js"></script>
+<script type="module" src="../assets/js/site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "steps.js", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/blog/"}, {"@type": "ListItem", "position": 3, "name": "How a phone counts your steps", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/blog/how-a-phone-counts-steps.html"}]}, {"@type": "BlogPosting", "headline": "How a phone counts your steps", "description": "How does a step counter work? A plain explanation of how a phone turns the shake of each footfall into a count, with pictures and no maths.", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/blog/how-a-phone-counts-steps.html", "image": "https://opeoluwa-ogunlaja.github.io/steps.js/assets/img/share.png", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "en", "author": {"@type": "Organization", "name": "steps.js", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, "publisher": {"@type": "Organization", "name": "steps.js", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="../index.html"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M1.5 12h6l3 5 5.5-13 5 11 2.5-3h9"/><circle cx="16" cy="4" r="3"/></svg>steps.js</a>
+<nav class="site-nav" id="site-nav" aria-label="Site">
+<ul>
+<li><a href="../guide.html">Guide</a></li>
+<li><a href="../api.html">API</a></li>
+<li><a href="../how-it-works.html">How it works</a></li>
+<li><a href="../accuracy.html">Accuracy</a></li>
+<li><a href="../blog/index.html" aria-current="true">Blog</a></li>
+<li><a data-repo href="https://github.com/opeoluwa-ogunlaja/steps.js">GitHub</a></li>
+</ul>
+</nav>
+<button class="icon-button theme-button" type="button" aria-label="Change the theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+<button class="icon-button menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+</header>
+<main id="main" class="wrap page">
+<article class="article">
+<h1>How a phone counts your steps</h1>
+<p class="date"><time datetime="2026-12-18">18 December 2026</time></p>
+<p class="lead">Your phone doesn’t know what a step is. It only knows that something just shook it. Turning that shake into a reliable count takes a few simple ideas, and you can follow all of them without any maths.</p>
+
+<h2 id="pulse">A step is a pulse</h2>
+<p>Inside every phone is an accelerometer, a tiny sensor that measures how hard the phone is being pushed. Lying on a table, it reads about 9.8, which is gravity. (The unit is metres per second squared, but you can ignore that here.)</p>
+<p>Hold the phone and walk. Each time a foot lands, your whole body slows, then pushes up again. The phone in your hand feels it, and the reading swings down and up. One footfall, one swing.</p>
+<figure class="plot">
+<!-- gen:raw --><div class="plot-area">
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Raw acceleration over 8 seconds, swinging up and down around 9.8 metres per second squared.">
+<path class="trace-grid" d="M0 0V200M127 0V200M254 0V200M381 0V200M508 0V200M635 0V200M761 0V200M888 0V200M0 183.3H1000M0 100.0H1000M0 16.7H1000"/>
+<path class="trace-line" d="M0 102.2L3 104.3L5 99.9L8 96.8L10 90.3L13 99.0L15 94.0L18 89.8L20 98.8L23 104.1L25 96.7L28 103.5L30 111.1L33 117.3L36 98.5L38 112.6L41 99.8L43 98.8L46 103.9L48 98.5L51 83.7L53 95.0L56 102.5L58 97.8L61 102.3L63 112.4L66 113.4L69 93.1L71 108.0L74 109.9L76 107.4L79 105.3L81 106.0L84 121.4L86 109.7L89 103.6L91 104.5L94 98.8L96 111.6L99 106.9L102 101.3L104 97.9L107 108.3L109 101.7L112 103.9L114 119.6L117 101.0L119 92.1L122 102.5L124 106.3L127 101.0L129 96.3L132 118.4L135 118.5L137 118.4L140 145.4L142 132.3L145 134.3L147 133.3L150 126.8L152 126.9L155 114.8L157 112.8L160 115.9L162 106.2L165 104.8L168 95.2L170 79.3L173 73.1L175 60.6L178 74.7L180 69.5L183 76.5L185 77.0L188 83.3L190 84.4L193 89.0L195 77.9L198 88.7L201 101.5L203 113.1L206 104.0L208 131.4L211 135.3L213 136.6L216 140.6L218 133.1L221 138.7L223 128.6L226 133.9L228 130.7L231 109.8L234 117.1L236 123.6L239 109.4L241 100.8L244 86.4L246 82.3L249 79.8L251 58.8L254 80.4L256 66.5L259 56.1L261 61.4L264 73.5L266 77.6L269 58.6L272 76.6L274 91.0L277 102.0L279 106.2L282 127.7L284 128.6L287 137.5L289 145.7L292 148.8L294 153.8L297 155.5L299 142.8L302 135.6L305 137.9L307 129.4L310 114.2L312 98.5L315 86.3L317 90.9L320 74.3L322 70.4L325 60.4L327 62.9L330 55.4L332 55.1L335 55.1L338 67.6L340 50.8L343 49.4L345 62.6L348 69.7L350 105.3L353 123.6L355 120.5L358 131.7L360 131.1L363 136.9L365 149.7L368 138.2L371 153.7L373 149.7L376 151.5L378 136.5L381 129.9L383 114.4L386 103.9L388 87.9L391 98.6L393 76.9L396 78.5L398 64.4L401 53.9L404 65.4L406 54.9L409 58.2L411 65.9L414 62.5L416 63.2L419 65.0L421 71.7L424 83.4L426 93.3L429 101.4L431 125.8L434 143.8L437 146.9L439 164.0L442 152.1L444 161.3L447 155.0L449 135.4L452 137.6L454 131.3L457 122.2L459 122.3L462 99.5L464 79.6L467 88.6L470 65.1L472 62.3L475 68.3L477 60.6L480 58.2L482 53.9L485 47.2L487 59.2L490 56.0L492 47.8L495 62.3L497 89.1L500 84.6L503 105.9L505 118.1L508 129.5L510 146.0L513 145.2L515 152.9L518 157.0L520 155.2L523 151.4L525 152.8L528 139.9L530 124.6L533 113.4L536 109.3L538 101.2L541 95.2L543 86.6L546 79.6L548 70.9L551 48.7L553 46.3L556 57.8L558 50.9L561 49.7L563 70.7L566 60.0L569 50.9L571 48.0L574 87.6L576 108.0L579 120.4L581 131.4L584 144.2L586 147.8L589 143.0L591 144.1L594 147.6L596 141.4L599 149.5L602 150.9L604 130.7L607 123.7L609 113.3L612 88.0L614 86.7L617 83.6L619 70.5L622 74.8L624 63.9L627 51.5L629 45.8L632 58.7L635 49.2L637 62.1L640 57.4L642 48.6L645 67.3L647 90.5L650 108.2L652 113.9L655 124.7L657 131.0L660 128.2L662 149.3L665 159.0L668 156.2L670 149.2L673 154.6L675 141.4L678 141.0L680 137.4L683 130.0L685 111.8L688 103.0L690 85.9L693 83.3L695 78.1L698 62.9L701 57.2L703 56.1L706 60.5L708 64.6L711 50.7L713 55.0L716 61.6L718 68.2L721 84.4L723 105.6L726 112.8L728 108.9L731 124.7L734 134.1L736 132.1L739 136.0L741 145.3L744 148.8L746 139.6L749 139.4L751 139.8L754 128.9L756 123.8L759 122.5L761 112.7L764 106.1L766 88.3L769 84.1L772 84.5L774 58.8L777 58.7L779 59.7L782 64.5L784 59.1L787 72.7L789 76.0L792 70.5L794 76.0L797 89.0L799 97.5L802 102.2L805 116.9L807 120.2L810 128.0L812 142.3L815 128.7L817 126.2L820 132.4L822 136.7L825 125.0L827 121.6L830 114.7L832 109.1L835 101.7L838 99.8L840 112.3L843 92.7L845 91.6L848 93.4L850 85.8L853 69.1L855 80.3L858 77.2L860 73.3L863 88.0L865 65.7L868 66.7L871 82.1L873 102.0L876 109.3L878 104.0L881 104.1L883 97.7L886 88.9L888 115.4L891 100.6L893 113.8L896 115.9L898 114.4L901 112.5L904 102.7L906 104.8L909 103.9L911 105.7L914 105.3L916 104.5L919 101.0L921 111.6L924 94.2L926 91.9L929 116.2L931 108.0L934 103.4L937 94.0L939 105.5L942 105.8L944 118.2L947 112.3L949 103.6L952 107.8L954 91.4L957 94.2L959 98.2L962 102.5L964 97.7L967 100.1L970 106.8L972 100.0L975 100.6L977 92.1L980 116.7L982 101.4L985 107.1L987 90.0L990 106.2L992 114.0L995 104.2L997 102.5L1000 92.1"/>
+</svg>
+<span class="y" aria-hidden="true" style="top:91.7%">5</span><span class="y" aria-hidden="true" style="top:50.0%">10</span><span class="y" aria-hidden="true" style="top:8.3%">15</span>
+<span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.0000)">0</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.2538)">2</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.5076)">4</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.7614)">6 s</span>
+
+<span aria-hidden="true" style="left:calc(2.75rem + 0.5rem);top:0.5rem">m/s²</span>
+</div><!-- /gen -->
+<figcaption>Ten simulated footfalls. The flat parts at each end are standing still.</figcaption>
+</figure>
+<p>So counting steps means counting swings. You could do it by eye on that picture. The rest is teaching a computer to see what you see.</p>
+
+<h2 id="clean">First, clean up the picture</h2>
+<p>Two things get in the way. Gravity lifts the whole line up to 9.8 and drifts as you tilt your hand. Small jitters make the line fuzzy.</p>
+<p>Averages fix both. Take the average of about one second around each moment and subtract it, and gravity is gone. Then average over a tiny window, about a tenth of a second, and the fuzz is gone. Each footfall is left as one smooth hump.</p>
+
+<h2 id="tall">Then, ignore the small stuff</h2>
+<p>A hump only counts if it is tall enough. Set the limit too high and you miss people who walk softly. Set it too low and every twitch becomes a step. So the limit moves. It is set to a share of how strong this walk is overall, which suits soft and heavy walkers alike.</p>
+<p>It also has a floor. When you stand still, the strongest thing in the signal is your hand trembling. Without a floor, the limit would sink until that counted too.</p>
+<figure class="plot">
+<!-- gen:still --><div class="plot-area">
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="The signal while standing still. It never reaches the peak limit.">
+<path class="trace-grid" d="M0 0V200M125 0V200M250 0V200M375 0V200M500 0V200M625 0V200M750 0V200M875 0V200M1000 0V200M0 150.0H1000M0 100.0H1000M0 50.0H1000"/>
+<path class="trace-line" d="M0 102.3L3 97.7L5 97.6L8 98.5L10 99.1L13 98.4L15 96.3L18 97.2L20 100.2L23 99.9L25 97.8L28 99.8L30 104.1L33 103.3L35 101.9L38 101.2L40 100.2L43 101.9L45 100.0L48 98.9L50 101.8L53 101.0L55 98.0L58 100.8L60 102.2L63 100.4L65 99.4L68 99.3L70 100.8L73 104.3L75 102.9L78 103.0L80 103.8L83 103.6L85 103.3L88 103.2L90 101.8L93 103.4L95 98.5L98 101.3L100 99.5L103 98.8L105 95.5L108 97.7L110 97.2L113 102.0L115 96.4L118 94.2L120 94.8L123 97.8L125 97.4L128 97.7L130 98.9L133 101.6L135 105.0L138 103.4L140 101.2L143 103.9L145 99.6L148 98.5L150 99.5L153 98.6L155 97.6L158 97.4L160 93.8L163 101.1L165 98.6L168 99.2L170 97.3L173 97.4L175 97.2L178 96.6L180 91.9L183 90.2L185 93.1L188 97.7L190 99.0L193 100.5L195 102.3L198 104.8L200 108.8L203 108.9L205 104.6L208 103.5L210 105.2L213 105.2L215 105.0L218 101.7L220 97.3L223 96.7L225 98.9L228 98.8L230 95.8L233 94.7L235 96.6L238 96.9L240 102.7L243 104.2L245 103.0L248 103.7L250 99.9L253 100.7L255 98.1L258 96.7L260 97.2L263 100.1L265 98.3L268 104.5L270 104.0L273 106.8L275 102.6L278 99.6L280 101.3L283 107.1L285 103.6L288 102.6L290 101.1L293 105.3L295 104.2L298 99.7L300 97.4L303 98.0L305 98.8L308 100.9L310 97.5L313 97.7L315 99.7L318 99.6L320 95.4L323 94.6L325 95.3L328 98.3L330 101.7L333 101.3L335 101.8L338 103.5L340 104.5L343 99.7L345 96.4L348 92.2L350 89.0L353 88.8L355 87.8L358 85.1L360 88.1L363 93.0L365 96.9L368 102.5L370 103.3L373 109.0L375 114.5L378 115.5L380 113.2L383 108.6L385 105.0L388 103.2L390 101.7L393 99.4L395 97.1L398 95.5L400 96.7L403 95.2L405 99.5L408 98.7L410 98.7L413 100.3L415 97.7L418 100.0L420 102.9L423 98.2L425 97.5L428 96.6L430 96.0L433 100.3L435 99.0L438 93.5L440 95.7L443 98.1L445 96.3L448 97.4L450 97.9L453 97.9L455 102.6L458 104.5L460 105.0L463 108.2L465 105.6L468 100.7L470 98.8L473 99.7L475 98.7L478 97.4L480 96.2L483 102.4L485 109.4L488 110.2L490 108.9L493 106.8L495 106.4L498 105.1L500 101.2L503 95.3L505 97.4L508 99.1L510 96.6L513 92.6L515 96.7L518 99.8L520 104.5L523 106.6L525 103.3L528 104.9L530 107.2L533 103.6L535 97.9L538 92.9L540 89.1L543 91.8L545 93.8L548 96.2L550 95.3L553 99.0L555 100.2L558 101.1L560 100.0L563 101.8L565 101.4L568 103.6L570 100.5L573 104.0L575 102.1L578 100.8L580 96.2L583 95.8L585 94.7L588 96.5L590 94.3L593 95.4L595 97.2L598 98.5L600 98.4L603 100.3L605 99.1L608 101.1L610 100.6L613 102.0L615 103.0L618 103.0L620 102.0L623 102.8L625 101.8L628 103.0L630 106.3L633 109.6L635 108.1L638 106.8L640 105.5L643 107.5L645 107.3L648 102.0L650 97.4L653 97.8L655 99.6L658 101.3L660 96.4L663 98.6L665 99.1L668 97.2L670 95.5L673 94.9L675 93.9L678 97.2L680 96.3L683 92.9L685 94.5L688 96.1L690 96.3L693 95.4L695 97.7L698 97.5L700 101.4L703 103.7L705 103.1L708 103.1L710 106.3L713 101.6L715 102.8L718 103.6L720 102.9L723 104.4L725 101.2L728 100.5L730 100.5L733 98.8L735 99.1L738 99.5L740 97.8L743 104.9L745 104.2L748 105.1L750 105.7L753 103.7L755 100.3L758 100.0L760 92.8L763 91.5L765 92.5L768 88.3L770 87.3L773 89.8L775 90.1L778 94.7L780 96.0L783 98.6L785 102.7L788 104.4L790 104.5L793 110.4L795 105.9L798 104.0L800 101.3L803 100.6L805 96.4L808 98.1L810 94.8L813 98.5L815 100.8L818 100.7L820 102.3L823 107.9L825 107.5L828 105.0L830 105.2L833 104.6L835 106.3L838 104.8L840 100.2L843 98.7L845 98.9L848 97.6L850 96.0L853 93.7L855 96.7L858 98.9L860 99.6L863 100.6L865 101.1L868 105.8L870 106.6L873 100.6L875 100.0L878 96.3L880 97.1L883 99.0L885 96.9L888 94.7L890 99.8L893 101.9L895 100.8L898 98.1L900 95.5L903 95.8L905 95.3L908 94.8L910 95.3L913 101.7L915 103.9L918 101.6L920 100.4L923 104.3L925 103.4L928 101.1L930 95.6L933 98.3L935 105.1L938 105.7L940 104.2L943 105.7L945 105.8L948 109.4L950 106.3L953 101.2L955 98.8L958 101.4L960 98.2L963 98.6L965 96.6L968 98.8L970 99.2L973 101.0L975 96.7L978 96.0L980 96.2L983 96.8L985 95.6L988 95.4L990 93.9L993 96.3L995 97.4L998 97.0L1000 98.2"/>
+<path class="trace-limit" d="M0 70.0H1000"/></svg>
+<span class="y" aria-hidden="true" style="top:75.0%">-1</span><span class="y" aria-hidden="true" style="top:50.0%">0</span><span class="y" aria-hidden="true" style="top:25.0%">1</span>
+<span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.0000)">0</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.2500)">2</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.5000)">4</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.7500)">6</span><span class="x end" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 1.0000)">8 s</span>
+<span class="limit above" aria-hidden="true" style="top:35.0%">peak limit</span>
+<span aria-hidden="true" style="left:calc(2.75rem + 0.5rem);top:0.5rem">m/s²</span>
+</div><!-- /gen -->
+<figcaption>Standing still. The signal never gets near the dashed limit, so the count stays at zero.</figcaption>
+</figure>
+
+<h2 id="once">Last, count each one once</h2>
+<p>This is the part that catches people out. One footfall often makes two humps, a big one as your heel lands and a smaller one as your toe pushes off. A simple counter sees both and doubles your steps.</p>
+<p>Two rules stop that. The first is about time: nobody takes two steps within 0.3 seconds, so anything sooner is the same step. The second is about shape: after a step, the line has to drop below zero before another can count. Between two humps of the same footfall it doesn’t drop that far.</p>
+<figure class="plot">
+<!-- gen:humps --><div class="plot-area">
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Footfalls with two humps each. Only one hump in each is marked, giving 4 steps.">
+<path class="trace-grid" d="M0 0V200M286 0V200M571 0V200M857 0V200M0 180.0H1000M0 100.0H1000M0 20.0H1000"/>
+<path class="trace-line" d="M0 133.8L6 133.1L11 131.4L17 128.3L23 123.2L29 115.7L34 105.4L40 92.5L46 78.0L51 63.4L57 50.8L63 42.0L69 38.2L74 40.0L80 46.7L86 56.5L91 67.1L97 76.1L103 81.6L109 82.7L114 79.8L120 74.4L126 68.5L131 64.1L137 62.9L143 65.5L149 71.8L154 81.0L160 91.7L166 102.6L171 112.4L177 120.4L183 126.5L189 130.7L194 133.4L200 134.9L206 135.6L211 135.6L217 135.2L223 134.6L229 134.0L234 133.5L240 133.2L246 133.2L251 133.4L257 133.7L263 133.9L269 134.0L274 133.6L280 132.4L286 130.0L291 126.0L297 119.8L303 110.9L309 99.2L314 85.4L320 70.7L326 56.8L331 45.8L337 39.3L343 38.3L349 42.7L354 51.3L360 61.9L366 72.0L371 79.5L377 82.8L383 81.7L389 77.3L394 71.3L400 66.0L406 63.0L411 63.7L417 68.3L423 76.2L429 86.3L434 97.2L440 107.6L446 116.6L451 123.7L457 128.8L463 132.2L469 134.3L474 135.3L480 135.6L486 135.4L491 134.9L497 134.3L503 133.7L509 133.3L514 133.1L520 133.2L526 133.5L531 133.8L537 134.0L543 133.8L549 133.1L554 131.4L560 128.3L566 123.2L571 115.7L577 105.4L583 92.5L589 78.0L594 63.4L600 50.8L606 42.0L611 38.2L617 40.0L623 46.7L629 56.5L634 67.1L640 76.1L646 81.6L651 82.7L657 79.8L663 74.4L669 68.5L674 64.1L680 62.9L686 65.5L691 71.8L697 81.0L703 91.7L709 102.6L714 112.4L720 120.4L726 126.5L731 130.7L737 133.4L743 134.9L749 135.6L754 135.6L760 135.2L766 134.6L771 134.0L777 133.5L783 133.2L789 133.2L794 133.4L800 133.7L806 133.9L811 134.0L817 133.6L823 132.4L829 130.0L834 126.0L840 119.8L846 110.9L851 99.2L857 85.4L863 70.7L869 56.8L874 45.8L880 39.3L886 38.3L891 42.7L897 51.3L903 61.9L909 72.0L914 79.5L920 82.8L926 81.7L931 77.3L937 71.3L943 66.0L949 63.0L954 63.7L960 68.3L966 76.2L971 86.3L977 97.2L983 107.6L989 116.6L994 123.7L1000 128.8"/>
+<path class="trace-limit" d="M0 85.2H1000"/><path class="trace-limit" d="M0 103.0H1000"/><path class="trace-dot ring" d="M69 38.2h0M343 38.3h0M611 38.2h0M886 38.3h0"/><path class="trace-dot" d="M69 38.2h0M343 38.3h0M611 38.2h0M886 38.3h0"/></svg>
+<span class="y" aria-hidden="true" style="top:90.0%">-4</span><span class="y" aria-hidden="true" style="top:50.0%">0</span><span class="y" aria-hidden="true" style="top:10.0%">4</span>
+<span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.0000)">2</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.2857)">3</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.5714)">4</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.8571)">5 s</span>
+
+<span aria-hidden="true" style="left:calc(2.75rem + 0.5rem);top:0.5rem">m/s²</span>
+</div><!-- /gen -->
+<figcaption>Two humps in each footfall, and one step counted for each. The signal has to drop below the lower dashed line before the next step can count.</figcaption>
+</figure>
+
+<h2 id="wrong">When it gets it wrong</h2>
+<p>The phone feels pulses, not feet. Wave it around at a walking rhythm and it will happily count. Shuffle along without lifting your feet and it may count nothing. Every step counter that relies on motion has some version of this problem, and it is why steps.js is made for measuring one walk on purpose, not for watching you all day.</p>
+
+<h2 id="more">Try it</h2>
+<p>The <a href="../index.html#demo">demo on the home page</a> draws this signal live. Turn the noise up and watch where the count starts to go wrong. For the exact numbers behind each rule, read <a href="../how-it-works.html">How it works</a>. Next: <a href="from-steps-to-metres.html">how to turn steps into metres</a>.</p>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Sensor readings never leave your device. This site has no analytics, no cookies, and loads nothing from other sites.</p>
+<nav aria-label="Project">
+<ul>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CONTRIBUTING.md">Contribute</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/issues">Issues</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CHANGELOG.md">Changes</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/LICENSE">MIT licence</a></li>
+<li><a href="../feed.xml">Feed</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

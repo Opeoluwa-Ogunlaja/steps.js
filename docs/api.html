@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference | steps.js</title>
+<meta name="description" content="Every function, hook, option and return value in steps.js: createStepCounter, useSteps, useStride, estimateWalk and the rest, each with an example.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<link rel="canonical" href="https://opeoluwa-ogunlaja.github.io/steps.js/api.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="steps.js">
+<meta property="og:title" content="API reference">
+<meta property="og:description" content="Every function, hook, option and return value in steps.js: createStepCounter, useSteps, useStride, estimateWalk and the rest, each with an example.">
+<meta property="og:url" content="https://opeoluwa-ogunlaja.github.io/steps.js/api.html">
+<meta property="og:image" content="https://opeoluwa-ogunlaja.github.io/steps.js/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A motion signal with each footfall marked, and the words: Count steps in the browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/atom+xml" title="steps.js blog" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "steps.js", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, {"@type": "ListItem", "position": 2, "name": "API reference", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/api.html"}]}, {"@type": "TechArticle", "headline": "API reference", "description": "Every function, hook, option and return value in steps.js: createStepCounter, useSteps, useStride, estimateWalk and the rest, each with an example.", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/api.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "steps.js", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M1.5 12h6l3 5 5.5-13 5 11 2.5-3h9"/><circle cx="16" cy="4" r="3"/></svg>steps.js</a>
+<nav class="site-nav" id="site-nav" aria-label="Site">
+<ul>
+<li><a href="guide.html">Guide</a></li>
+<li><a href="api.html" aria-current="page">API</a></li>
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="accuracy.html">Accuracy</a></li>
+<li><a href="blog/index.html">Blog</a></li>
+<li><a data-repo href="https://github.com/opeoluwa-ogunlaja/steps.js">GitHub</a></li>
+</ul>
+</nav>
+<button class="icon-button theme-button" type="button" aria-label="Change the theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+<button class="icon-button menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+</header>
+<main id="main" class="wrap page with-toc">
+<nav class="toc" aria-label="On this page">
+<details open>
+<summary>On this page</summary>
+<ul>
+<li><a href="#counter">The counter</a></li>
+<li class="sub"><a href="#createStepCounter">createStepCounter</a></li>
+<li class="sub"><a href="#methods">Counter methods</a></li>
+<li class="sub"><a href="#StepState">StepState</a></li>
+<li><a href="#react">React hooks</a></li>
+<li class="sub"><a href="#useSteps">useSteps</a></li>
+<li class="sub"><a href="#useStride">useStride</a></li>
+<li><a href="#stride">Stride</a></li>
+<li class="sub"><a href="#calibrateStride">calibrateStride</a></li>
+<li class="sub"><a href="#createStrideStore">createStrideStore</a></li>
+<li><a href="#functions">Functions</a></li>
+<li class="sub"><a href="#estimateWalk">estimateWalk</a></li>
+<li class="sub"><a href="#walkSignal">walkSignal</a></li>
+<li class="sub"><a href="#calibrate">calibrate</a></li>
+<li class="sub"><a href="#weinbergLength">weinbergLength</a></li>
+<li class="sub"><a href="#circularMean">circularMean</a></li>
+<li class="sub"><a href="#sightedHeight">sightedHeight</a></li>
+<li class="sub"><a href="#metresToFeet">metresToFeet</a></li>
+<li><a href="#simulation">Simulated and recorded walks</a></li>
+<li class="sub"><a href="#simulateWalk">simulateWalk</a></li>
+<li class="sub"><a href="#replayWalk">replayWalk</a></li>
+<li><a href="#constants">Constants</a></li>
+<li class="sub"><a href="#DEFAULT_K">DEFAULT_K</a></li>
+<li class="sub"><a href="#K_RANGE">K_RANGE</a></li>
+</ul>
+</details>
+</nav>
+<div class="article">
+<h1>API reference</h1>
+<p class="lead">Everything that <code>stepsjs</code> and <code>stepsjs/react</code> export. Distances are in metres, times in seconds unless the name or the table says milliseconds, and directions in degrees clockwise.</p>
+<p>Types ship with the package, so your editor shows all of this too. With a script tag, the core functions are on the <code>Steps</code> global.</p>
+
+<h2 id="counter">The counter</h2>
+
+<h3 id="createStepCounter">createStepCounter</h3>
+<div class="code" data-title="Signature"><pre><code class="js">createStepCounter(options?: StepCounterOptions): StepCounter</code></pre></div>
+<p>Makes a counter for one walk at a time. Nothing is asked for and nothing listens until you call one of its methods.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>k</code></td><td><code>number</code></td><td><code>0.5</code></td><td>Stride constant, from <a href="guide.html#calibration">calibration</a>. The default is a rough guess. Must be above 0.</td></tr>
+<tr><td><code>compass</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Also record which way the person walks.</td></tr>
+<tr><td><code>wakeLock</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Ask the browser to keep the screen on during a walk. Does nothing where that isn’t supported.</td></tr>
+<tr><td><code>maxDuration</code></td><td><code>number</code></td><td><code>300000</code></td><td>Longest a walk can run, in milliseconds. A walk also ends after 60,000 readings.</td></tr>
+<tr><td><code>publishInterval</code></td><td><code>number</code></td><td><code>330</code></td><td>Time between live updates, in milliseconds.</td></tr>
+<tr><td><code>source</code></td><td><code>SampleSource</code></td><td>none</td><td>Readings to use in place of the phone’s sensors. See <a href="#replayWalk">replayWalk</a>.</td></tr>
+</tbody>
+</table></div>
+<div class="code" data-title="Example"><pre><code class="js">import { createStepCounter } from 'stepsjs'
+
+const counter = createStepCounter({ k: 0.47, wakeLock: true })
+const unsubscribe = counter.subscribe(state =&gt; console.log(state.steps, state.distance))
+
+document.querySelector('#walk').addEventListener('click', async () =&gt; {
+  await counter.requestPermission()
+  counter.start()
+})
+
+document.querySelector('#stop').addEventListener('click', () =&gt; {
+  const walk = counter.stop()
+  console.log(`Walked ${walk.path.toFixed(1)} m`)
+  unsubscribe()
+  counter.destroy()
+})</code></pre></div>
+
+<h3 id="methods">Counter methods</h3>
+<p>Calling these twice, or in an unexpected order, is safe.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>requestPermission()</code></td><td><code>Promise&lt;Permissions&gt;</code></td><td>Asks for motion, and for the compass if it’s on. Call it straight from a tap. Safe on every platform.</td></tr>
+<tr><td><code>start()</code></td><td>nothing</td><td>Begins a new walk and forgets the last one. If it can’t, <code>reason</code> says why.</td></tr>
+<tr><td><code>stop()</code></td><td><code>WalkResult</code></td><td>Ends the walk, switches off every sensor, and gives you the result.</td></tr>
+<tr><td><code>reset()</code></td><td>nothing</td><td>Forgets the walk and goes back to <code>idle</code>.</td></tr>
+<tr><td><code>destroy()</code></td><td>nothing</td><td>Removes every listener, timer and wake lock for good. The counter can’t be started again.</td></tr>
+<tr><td><code>getSnapshot()</code></td><td><code>StepState</code></td><td>The state now. It stays the same object until something changes.</td></tr>
+<tr><td><code>subscribe(listener)</code></td><td><code>() =&gt; void</code></td><td>Calls <code>listener</code> with the new state on every change. Returns a function that stops.</td></tr>
+<tr><td><code>getSamples(from?)</code></td><td><code>WalkSample[]</code></td><td>A copy of the readings in this walk. Pass the number you already have to get only the new ones.</td></tr>
+<tr><td><code>watchOrientation()</code></td><td><code>() =&gt; void</code></td><td>Keeps <code>heading</code> and <code>tilt</code> live outside a walk. Returns a function that stops.</td></tr>
+<tr><td><code>setOptions(options)</code></td><td>nothing</td><td>Changes settings. <code>k</code> and <code>publishInterval</code> apply at once, even during a walk. The rest apply from the next walk.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="StepState">StepState</h3>
+<p>What <code>getSnapshot()</code> returns and <code>subscribe</code> passes on. It is frozen, and each change makes a new one.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>status</code></td><td><code>'idle' | 'walking' | 'done'</code></td><td>Where the walk is up to.</td></tr>
+<tr><td><code>steps</code></td><td><code>number</code></td><td>Steps counted so far.</td></tr>
+<tr><td><code>distance</code></td><td><code>number</code></td><td>Straight line from start to end.</td></tr>
+<tr><td><code>path</code></td><td><code>number</code></td><td>Distance walked along the track.</td></tr>
+<tr><td><code>bearing</code></td><td><code>number | null</code></td><td>Direction from start to end, from north. <code>null</code> when north isn’t known.</td></tr>
+<tr><td><code>cadence</code></td><td><code>number | null</code></td><td>Steps per second.</td></tr>
+<tr><td><code>result</code></td><td><code>WalkResult</code></td><td>The full result, with each step and the track.</td></tr>
+<tr><td><code>heading</code></td><td><code>number | null</code></td><td>Where the phone’s top edge points now. <code>null</code> when nothing is listening.</td></tr>
+<tr><td><code>headingAbsolute</code></td><td><code>boolean</code></td><td><code>true</code> when <code>heading</code> is measured from north. When <code>false</code>, don’t show it as a compass direction.</td></tr>
+<tr><td><code>tilt</code></td><td><code>number | null</code></td><td>Angle between the screen and level ground, 0 to 90.</td></tr>
+<tr><td><code>permission</code></td><td><code>Permissions</code></td><td><code>motion</code> and <code>compass</code>, each <code>'unknown'</code>, <code>'prompt'</code>, <code>'granted'</code>, <code>'denied'</code> or <code>'unavailable'</code>. <code>'prompt'</code> means the browser has to be asked, from a tap. If there is nothing to ask, it is <code>'granted'</code>.</td></tr>
+<tr><td><code>interrupted</code></td><td><code>boolean</code></td><td>The page was hidden, or readings stopped, so steps may be missing.</td></tr>
+<tr><td><code>reason</code></td><td><code>StepReason | null</code></td><td>Why the walk ended, or why one can’t start. See <a href="guide.html#problems">When something goes wrong</a>.</td></tr>
+</tbody>
+</table></div>
+<p>North can mean true north or magnetic north. It depends on the phone, and browsers don’t say which.</p>
+
+<h2 id="react">React hooks</h2>
+
+<h3 id="useSteps">useSteps</h3>
+<div class="code" data-title="Signature"><pre><code class="js">useSteps(options?: StepCounterOptions): UseSteps</code></pre></div>
+<p>One counter for the life of a component. It takes the same options as <a href="#createStepCounter">createStepCounter</a>. It returns every field of <a href="#StepState">StepState</a>, along with <code>requestPermission</code>, <code>start</code>, <code>stop</code>, <code>reset</code>, <code>getSamples</code> and <code>watchOrientation</code>.</p>
+<p>Those functions stay the same between renders, so they are safe in dependency lists. Changing <code>k</code> during a walk applies without restarting it. Unmounting switches everything off.</p>
+<div class="code" data-title="Example"><pre><code class="js">import { useSteps } from 'stepsjs/react'
+
+export function Cadence() {
+  const { status, cadence, requestPermission, start, stop } = useSteps({ wakeLock: true })
+
+  const walk = async () =&gt; {
+    await requestPermission()
+    start()
+  }
+
+  return (
+    &lt;button onClick={status === 'walking' ? stop : walk}&gt;
+      {cadence === null ? 'Start walking' : `${(cadence * 60).toFixed(0)} steps a minute`}
+    &lt;/button&gt;
+  )
+}</code></pre></div>
+
+<h3 id="useStride">useStride</h3>
+<div class="code" data-title="Signature"><pre><code class="js">useStride(options?: { key?: string, storage?: StrideStorage }): UseStride</code></pre></div>
+<p>Reads, sets and remembers a stride. It takes the same options as <a href="#createStrideStore">createStrideStore</a>. Components that use the same <code>key</code> update together.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>k</code></td><td><code>number</code></td><td>The saved stride constant, or 0.5 until there is one. Pass it to <code>useSteps</code>.</td></tr>
+<tr><td><code>calibration</code></td><td><code>StrideCalibration | null</code></td><td>The saved calibration.</td></tr>
+<tr><td><code>calibrate(walk, metres)</code></td><td><code>StrideCalibration | null</code></td><td>Works out a calibration without saving it. The same as <a href="#calibrateStride">calibrateStride</a>.</td></tr>
+<tr><td><code>save(calibration)</code></td><td><code>boolean</code></td><td>Saves it. <code>false</code> means the browser refused, so it lasts until the page closes.</td></tr>
+<tr><td><code>clear()</code></td><td>nothing</td><td>Forgets it.</td></tr>
+</tbody>
+</table></div>
+<div class="code" data-title="Example"><pre><code class="js">import { useSteps, useStride } from 'stepsjs/react'
+
+export function Stride() {
+  const { k, calibration, clear } = useStride({ key: 'ada' })
+  const { distance } = useSteps({ k })
+
+  return (
+    &lt;p&gt;
+      {distance.toFixed(1)} m {calibration ? `with your stride, k = ${k.toFixed(2)}` : 'as a rough guess'}
+      &lt;button onClick={clear}&gt;Forget my stride&lt;/button&gt;
+    &lt;/p&gt;
+  )
+}</code></pre></div>
+
+<h2 id="stride">Stride</h2>
+
+<h3 id="calibrateStride">calibrateStride</h3>
+<div class="code" data-title="Signature"><pre><code class="js">calibrateStride(walk: WalkResult, metres: number): StrideCalibration | null</code></pre></div>
+<p>Turns a walk over a known distance into a calibration that is ready to save. Returns <code>null</code> in the same cases as <a href="#calibrate">calibrate</a>.</p>
+<p>A <code>StrideCalibration</code> has <code>k</code>, the <code>distance</code> walked, the number of <code>steps</code>, and <code>at</code>, the date as text.</p>
+<div class="code" data-title="Example"><pre><code class="js">import { calibrateStride, estimateWalk, simulateWalk } from 'stepsjs'
+
+const walk = estimateWalk(simulateWalk({ steps: 14 }))
+const calibration = calibrateStride(walk, 10)
+console.log(calibration?.k ?? 'Walk it again')</code></pre></div>
+
+<h3 id="createStrideStore">createStrideStore</h3>
+<div class="code" data-title="Signature"><pre><code class="js">createStrideStore(options?: { key?: string, storage?: StrideStorage }): StrideStore</code></pre></div>
+<p>Remembers a stride between visits. If the browser blocks storage, it remembers until the page closes.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>key</code></td><td><code>string</code></td><td><code>'steps.js:stride'</code></td><td>Name to save under. Use a different one for each person who shares the phone.</td></tr>
+<tr><td><code>storage</code></td><td><code>StrideStorage</code></td><td><code>localStorage</code></td><td>Any object with <code>getItem</code>, <code>setItem</code> and <code>removeItem</code>.</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>get()</code></td><td><code>StrideCalibration | null</code></td><td>The saved calibration. Values that make no sense are ignored.</td></tr>
+<tr><td><code>save(calibration)</code></td><td><code>boolean</code></td><td>Saves it. <code>false</code> means the browser refused.</td></tr>
+<tr><td><code>clear()</code></td><td>nothing</td><td>Forgets it.</td></tr>
+<tr><td><code>subscribe(listener)</code></td><td><code>() =&gt; void</code></td><td>Calls <code>listener</code> when the stride changes here or in another tab.</td></tr>
+</tbody>
+</table></div>
+<div class="code" data-title="Example"><pre><code class="js">import { createStepCounter, createStrideStore } from 'stepsjs'
+
+// Keep the stride for this visit only, under the person's name.
+const stride = createStrideStore({ key: 'ada', storage: sessionStorage })
+const counter = createStepCounter({ k: stride.get()?.k })
+
+stride.subscribe(() =&gt; counter.setOptions({ k: stride.get()?.k }))</code></pre></div>
+<p>Storage has to answer at once. If yours is slow, such as a database, load the stride yourself and pass <code>k</code> to the counter.</p>
+
+<h2 id="functions">Functions</h2>
+<p>These take values and return values. They need no browser, so they also run in Node and in web workers.</p>
+
+<h3 id="estimateWalk">estimateWalk</h3>
+<div class="code" data-title="Signature"><pre><code class="js">estimateWalk(samples: WalkSample[], options?: WalkOptions): WalkResult</code></pre></div>
+<p>Counts the steps in a recording and turns them into a distance and a direction. The counter uses this same function. A <code>WalkSample</code> is <code>{ t, mag, heading }</code>: the time in seconds, the size of the acceleration including gravity in m/s², and the heading in degrees or <code>null</code>.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>k</code></td><td><code>0.5</code></td><td>Stride constant.</td></tr>
+<tr><td><code>absolute</code></td><td><code>true</code></td><td>Whether headings are measured from north. Pass <code>false</code> if they aren’t, and <code>bearing</code> will be <code>null</code>.</td></tr>
+<tr><td><code>gridHz</code></td><td><code>50</code></td><td>Rate the recording is redrawn at, in readings a second.</td></tr>
+<tr><td><code>minStepSeconds</code></td><td><code>0.3</code></td><td>Shortest time between two steps.</td></tr>
+<tr><td><code>detrendSeconds</code></td><td><code>1</code></td><td>Width of the average that removes gravity.</td></tr>
+<tr><td><code>smoothSeconds</code></td><td><code>0.12</code></td><td>Width of the average that smooths the signal.</td></tr>
+<tr><td><code>minPeak</code></td><td><code>0.6</code></td><td>Lowest the peak limit can go, in m/s².</td></tr>
+</tbody>
+</table></div>
+<p id="WalkResult">It returns a <code>WalkResult</code>:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>steps</code></td><td><code>WalkStep[]</code></td><td>Each step’s time <code>t</code>, swing <code>range</code>, <code>length</code> and <code>heading</code>.</td></tr>
+<tr><td><code>path</code></td><td><code>number</code></td><td>Distance walked along the track.</td></tr>
+<tr><td><code>straight</code></td><td><code>number</code></td><td>Straight line from start to end. The same as <code>path</code> when there are no headings.</td></tr>
+<tr><td><code>bearing</code></td><td><code>number | null</code></td><td>Direction from start to end, from north.</td></tr>
+<tr><td><code>direction</code></td><td><code>'north' | 'relative' | 'none'</code></td><td>What the headings were measured from. <code>'relative'</code> means an arbitrary starting direction.</td></tr>
+<tr><td><code>track</code></td><td><code>[number, number][]</code></td><td>The start and then one point for each step. With <code>'north'</code>, the first number is metres east and the second is metres north.</td></tr>
+<tr><td><code>cadence</code></td><td><code>number | null</code></td><td>Steps per second.</td></tr>
+<tr><td><code>weinbergSum</code></td><td><code>number</code></td><td>The sum that K scales. Calibration uses it.</td></tr>
+<tr><td><code>interrupted</code></td><td><code>boolean</code></td><td>Readings stopped for more than half a second somewhere.</td></tr>
+<tr><td><code>reason</code></td><td><code>'no-samples' | 'no-steps'</code></td><td>Why there are no steps. Missing when there are some.</td></tr>
+</tbody>
+</table></div>
+<div class="code" data-title="Example"><pre><code class="js">import { estimateWalk, simulateWalk } from 'stepsjs'
+
+const samples = simulateWalk({ steps: 20, heading: 45 })
+const { steps, straight, bearing } = estimateWalk(samples, { k: 0.48 })
+console.log(steps.length, straight.toFixed(1), Math.round(bearing))</code></pre></div>
+
+<h3 id="walkSignal">walkSignal</h3>
+<div class="code" data-title="Signature"><pre><code class="js">walkSignal(samples: WalkSample[], options?: WalkOptions): WalkSignal</code></pre></div>
+<p>The signal after each stage of the algorithm. Use it to draw a walk, or to see why a step was counted or missed. It takes the same options as <a href="#estimateWalk">estimateWalk</a>.</p>
+<p>It returns lists of equal length: <code>t</code>, <code>raw</code>, <code>detrended</code> and <code>smoothed</code>. It also returns <code>peakThreshold</code> and <code>valleyThreshold</code>, the two limits, and <code>peaks</code>, the positions of the counted steps in those lists.</p>
+<div class="code" data-title="Example"><pre><code class="js">import { simulateWalk, walkSignal } from 'stepsjs'
+
+const signal = walkSignal(simulateWalk({ steps: 10 }))
+const times = signal.peaks.map(i =&gt; signal.t[i].toFixed(2))
+console.log(`Steps at ${times.join(', ')} seconds`)</code></pre></div>
+
+<h3 id="calibrate">calibrate</h3>
+<div class="code" data-title="Signature"><pre><code class="js">calibrate(walk: WalkResult, metres: number): number | null</code></pre></div>
+<p>Works out the stride constant from a walk over a known distance. Returns <code>null</code> if the walk has fewer than 4 steps, was interrupted, or gives a constant outside <a href="#K_RANGE">K_RANGE</a>. Use <a href="#calibrateStride">calibrateStride</a> if you want something to save.</p>
+<div class="code" data-title="Example"><pre><code class="js">import { calibrate, estimateWalk, simulateWalk } from 'stepsjs'
+
+const walk = estimateWalk(simulateWalk({ steps: 14 }))
+console.log(calibrate(walk, 10)) // a number
+console.log(calibrate(walk, 500)) // null, nobody strides 35 metres</code></pre></div>
+
+<h3 id="weinbergLength">weinbergLength</h3>
+<div class="code" data-title="Signature"><pre><code class="js">weinbergLength(range: number, k?: number): number</code></pre></div>
+<p>The length of one step in metres, from how far the signal swung during it in m/s². The formula is on the <a href="how-it-works.html#length">How it works</a> page. <code>k</code> is 0.5 unless you pass one.</p>
+<div class="code" data-title="Example"><pre><code class="js">import { weinbergLength } from 'stepsjs'
+
+console.log(weinbergLength(6, 0.5)) // about 0.78</code></pre></div>
+
+<h3 id="circularMean">circularMean</h3>
+<div class="code" data-title="Signature"><pre><code class="js">circularMean(degrees: number[]): number | null</code></pre></div>
+<p>The average of some directions. It gets north right, where an ordinary average doesn’t. Returns <code>null</code> for an empty list, or when the directions cancel out.</p>
+<div class="code" data-title="Example"><pre><code class="js">import { circularMean } from 'stepsjs'
+
+console.log(circularMean([350, 20])) // 5, and not 185
+console.log(circularMean([0, 180])) // null</code></pre></div>
+
+<h3 id="sightedHeight">sightedHeight</h3>
+<div class="code" data-title="Signature"><pre><code class="js">sightedHeight(distance: number, angle: number, eyeHeight: number): number | null</code></pre></div>
+<p>The height of something you can’t reach, from how far back you stand, the angle up to its top, and the height of your eyes. Assumes level ground. Returns <code>null</code> when the angle is below 3 degrees or above 80.</p>
+<div class="code" data-title="Example"><pre><code class="js">import { sightedHeight } from 'stepsjs'
+
+console.log(sightedHeight(12, 40, 1.6)) // about 11.7</code></pre></div>
+
+<h3 id="metresToFeet">metresToFeet</h3>
+<div class="code" data-title="Signature"><pre><code class="js">metresToFeet(metres: number): number</code></pre></div>
+<p>Everything in steps.js is in metres. This is the one conversion it includes.</p>
+<div class="code" data-title="Example"><pre><code class="js">import { metresToFeet } from 'stepsjs'
+
+console.log(metresToFeet(10).toFixed(1)) // 32.8</code></pre></div>
+
+<h2 id="simulation">Simulated and recorded walks</h2>
+
+<h3 id="simulateWalk">simulateWalk</h3>
+<div class="code" data-title="Signature"><pre><code class="js">simulateWalk(options?: SimulateOptions): WalkSample[]</code></pre></div>
+<p>Makes a recording of someone walking, for tests and demos. The same options always give the same recording. It copies the rhythm of a walk, not every detail, so use it to check your code and not to judge accuracy.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>steps</code></td><td><code>20</code></td><td>Number of footfalls.</td></tr>
+<tr><td><code>cadence</code></td><td><code>1.8</code></td><td>Steps per second.</td></tr>
+<tr><td><code>heading</code></td><td><code>0</code></td><td>Direction in degrees. Pass a function of the step number to walk a shape, or <code>null</code> for a phone without a compass.</td></tr>
+<tr><td><code>noise</code></td><td><code>0.3</code></td><td>Random jitter on each reading, in m/s².</td></tr>
+<tr><td><code>seed</code></td><td><code>1</code></td><td>Change it to get a different walk with the same settings.</td></tr>
+<tr><td><code>bounce</code></td><td><code>6</code></td><td>How far each footfall swings the signal, in m/s².</td></tr>
+<tr><td><code>hump</code></td><td><code>0.3</code></td><td>Size of the second hump in each footfall, from 0 to 1.</td></tr>
+<tr><td><code>standing</code></td><td><code>1</code></td><td>Seconds of standing still before and after.</td></tr>
+<tr><td><code>hz</code></td><td><code>60</code></td><td>Readings per second.</td></tr>
+<tr><td><code>jitter</code></td><td><code>0</code></td><td>Unevenness of the reading times, from 0 to 1.</td></tr>
+</tbody>
+</table></div>
+<div class="code" data-title="Example"><pre><code class="js">import { estimateWalk, simulateWalk } from 'stepsjs'
+
+// Twenty steps north, then twenty steps east.
+const corner = simulateWalk({ steps: 40, heading: step =&gt; (step &lt; 20 ? 0 : 90) })
+const { path, straight } = estimateWalk(corner)
+console.log(`Walked ${path.toFixed(1)} m to get ${straight.toFixed(1)} m away`)</code></pre></div>
+
+<h3 id="replayWalk">replayWalk</h3>
+<div class="code" data-title="Signature"><pre><code class="js">replayWalk(samples: WalkSample[], options?: { speed?: number }): SampleSource</code></pre></div>
+<p>Plays a recording into a counter in its own time. A <code>speed</code> of 2 plays it twice as fast.</p>
+<p>A <code>SampleSource</code> is a plain function, so you can write your own, for example to read a sensor over Bluetooth. It is called when a walk starts, with a function to call for each reading. It returns a function that stops. Times must not go backwards, and headings are taken to be from north.</p>
+<div class="code" data-title="Example"><pre><code class="js">import { createStepCounter, replayWalk, simulateWalk } from 'stepsjs'
+
+const recorded = createStepCounter({ source: replayWalk(simulateWalk(), { speed: 4 }) })
+recorded.start()
+
+// A source of your own: one reading every 20 milliseconds.
+const still = createStepCounter({
+  source: emit =&gt; {
+    let t = 0
+    const timer = setInterval(() =&gt; emit({ t: (t += 0.02), mag: 9.8, heading: null }), 20)
+    return () =&gt; clearInterval(timer)
+  }
+})
+still.start()</code></pre></div>
+
+<h2 id="constants">Constants</h2>
+<h3 id="DEFAULT_K">DEFAULT_K</h3>
+<p><code>0.5</code>. The stride constant used until somebody calibrates. It is a starting guess, not a measurement.</p>
+<h3 id="K_RANGE">K_RANGE</h3>
+<p><code>[0.25, 0.95]</code>. A calibration outside this range is refused, because no real stride gives it.</p>
+<div class="code" data-title="Example"><pre><code class="js">import { DEFAULT_K, K_RANGE } from 'stepsjs'
+
+console.log(`Starts at ${DEFAULT_K}, allowed from ${K_RANGE[0]} to ${K_RANGE[1]}`)</code></pre></div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Sensor readings never leave your device. This site has no analytics, no cookies, and loads nothing from other sites.</p>
+<nav aria-label="Project">
+<ul>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CONTRIBUTING.md">Contribute</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/issues">Issues</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CHANGELOG.md">Changes</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/LICENSE">MIT licence</a></li>
+<li><a href="feed.xml">Feed</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

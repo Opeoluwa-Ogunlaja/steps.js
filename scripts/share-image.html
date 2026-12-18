@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- The picture shown when someone shares a link. To change it, edit this page, open it at
+1200 by 630 pixels, take a screenshot and save it as docs/assets/img/share.png. -->
+<meta charset="utf-8" />
+<title>Share image</title>
+<link rel="stylesheet" href="../docs/assets/site.css" />
+<style>
+  body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr 270px 48px;
+  }
+  header,
+  h1 {
+    padding-inline: 64px;
+  }
+  header {
+    padding-top: 48px;
+    font-size: 34px;
+    font-weight: 700;
+  }
+  h1 {
+    align-self: center;
+    font-size: 68px;
+  }
+  .strip {
+    height: 270px;
+  }
+</style>
+<header>steps.js</header>
+<h1>Count steps in the browser</h1>
+<div class="strip"></div>
+<script type="module">
+  // Uses the same drawing as the home page, so the two always match.
+  const page = await (await fetch('../docs/index.html')).text()
+  const svg = new DOMParser().parseFromString(page, 'text/html').querySelector('.strip svg')
+  document.querySelector('.strip').append(svg)
+</script>

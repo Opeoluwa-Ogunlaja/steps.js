@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>steps.js: a step counter for the browser</title>
+<meta name="description" content="Open source JavaScript library that counts steps in the browser and turns a walk into a distance and a direction. Works with plain JavaScript and React.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<link rel="canonical" href="https://opeoluwa-ogunlaja.github.io/steps.js/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="steps.js">
+<meta property="og:title" content="steps.js: a step counter for the browser">
+<meta property="og:description" content="Open source JavaScript library that counts steps in the browser and turns a walk into a distance and a direction. Works with plain JavaScript and React.">
+<meta property="og:url" content="https://opeoluwa-ogunlaja.github.io/steps.js/">
+<meta property="og:image" content="https://opeoluwa-ogunlaja.github.io/steps.js/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A motion signal with each footfall marked, and the words: Count steps in the browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="alternate" type="application/atom+xml" title="steps.js blog" href="feed.xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/site.js"></script>
+<script defer src="assets/steps.min.js"></script>
+<script type="module" src="assets/js/demo-walk.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "steps.js", "alternateName": "stepsjs", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, {"@type": "SoftwareSourceCode", "name": "steps.js", "description": "Open source JavaScript library that counts steps in the browser and turns a walk into a distance and a direction. Works with plain JavaScript and React.", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/", "codeRepository": "https://github.com/opeoluwa-ogunlaja/steps.js", "programmingLanguage": ["TypeScript", "JavaScript"], "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Opeoluwa Ogunlaja"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M1.5 12h6l3 5 5.5-13 5 11 2.5-3h9"/><circle cx="16" cy="4" r="3"/></svg>steps.js</a>
+<nav class="site-nav" id="site-nav" aria-label="Site">
+<ul>
+<li><a href="guide.html">Guide</a></li>
+<li><a href="api.html">API</a></li>
+<li><a href="how-it-works.html">How it works</a></li>
+<li><a href="accuracy.html">Accuracy</a></li>
+<li><a href="blog/index.html">Blog</a></li>
+<li><a data-repo href="https://github.com/opeoluwa-ogunlaja/steps.js">GitHub</a></li>
+</ul>
+</nav>
+<button class="icon-button theme-button" type="button" aria-label="Change the theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+<button class="icon-button menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+</header>
+<main id="main">
+<div id="demo">
+<div class="wrap hero">
+<div class="hero-text">
+<h1>Count steps in the browser and measure how far you walked</h1>
+<p>steps.js is a small JavaScript library that turns a walk into a step count, a distance and a direction, using the phone’s motion sensor and compass.</p>
+</div>
+<div class="reading">
+<p class="reading-distance"><span data-ref="whole"><!-- gen:hero-whole -->16<!-- /gen --></span><span class="point">.</span><span data-ref="tenth"><!-- gen:hero-tenth -->8<!-- /gen --></span><small>m</small></p>
+<p class="reading-label">Straight line, start to end</p>
+</div>
+</div>
+
+<div class="strip" data-ref="strip">
+<!-- gen:strip --><svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Motion signal from a simulated walk, with 22 detected steps marked">
+<path class="trace-line" d="M0 100.0L2 99.2L5 92.2L7 96.8L10 93.0L12 91.6L14 98.1L17 88.8L19 93.6L22 87.5L24 84.4L27 95.1L29 87.1L31 92.2L34 95.6L36 92.9L39 92.0L41 91.2L43 93.4L46 89.5L48 90.2L51 88.9L53 97.5L55 88.3L58 96.0L60 106.0L63 110.2L65 113.2L68 111.7L70 107.8L72 109.4L75 111.2L77 97.5L80 88.5L82 80.8L84 69.3L87 70.2L89 80.3L92 71.8L94 72.8L97 88.8L99 90.3L101 104.6L104 116.2L106 122.8L109 124.2L111 119.2L113 114.1L116 96.8L118 95.3L121 80.0L123 67.9L125 69.1L128 57.5L130 67.8L133 64.4L135 70.3L138 81.0L140 104.7L142 117.1L145 122.7L147 144.5L150 144.6L152 140.2L154 122.7L157 104.8L159 91.6L162 73.3L164 65.9L166 56.9L169 47.5L171 56.3L174 59.5L176 59.6L179 89.5L181 114.7L183 122.3L186 131.9L188 135.4L191 133.1L193 125.2L195 112.9L198 104.2L200 88.7L203 73.5L205 52.1L207 49.2L210 57.1L212 61.5L215 63.9L217 81.2L220 101.4L222 104.8L224 123.6L227 137.5L229 134.2L232 133.0L234 118.1L236 104.1L239 94.5L241 78.9L244 63.0L246 61.1L248 56.5L251 55.6L253 63.5L256 65.6L258 79.6L261 103.6L263 120.6L265 120.5L268 139.3L270 132.0L273 133.0L275 121.4L277 98.8L280 93.1L282 67.0L285 55.2L287 60.5L290 60.2L292 46.3L294 63.2L297 72.4L299 93.0L302 108.8L304 118.2L306 136.6L309 135.3L311 134.6L314 127.5L316 116.7L318 100.7L321 86.6L323 70.6L326 60.9L328 57.9L331 53.2L333 57.2L335 67.8L338 72.4L340 95.1L343 107.9L345 124.2L347 132.9L350 129.0L352 125.4L355 120.4L357 104.7L359 98.0L362 76.1L364 70.6L367 50.2L369 59.3L372 60.2L374 55.7L376 60.4L379 87.3L381 100.5L384 119.8L386 133.4L388 136.2L391 131.9L393 130.3L396 120.4L398 98.6L400 80.5L403 67.5L405 64.9L408 54.8L410 53.5L413 57.2L415 62.4L417 61.2L420 95.7L422 106.2L425 122.6L427 134.8L429 142.4L432 133.0L434 136.8L437 111.8L439 96.5L441 87.2L444 69.9L446 51.4L449 49.7L451 46.0L454 57.9L456 59.7L458 75.7L461 94.5L463 114.7L466 125.2L468 131.6L470 136.0L473 128.5L475 123.4L478 107.7L480 87.6L483 75.5L485 62.7L487 54.2L490 51.5L492 50.1L495 70.5L497 65.1L499 90.2L502 108.3L504 119.8L507 130.9L509 133.1L511 136.6L514 122.1L516 116.7L519 101.1L521 90.3L524 75.7L526 64.6L528 59.0L531 54.4L533 60.0L536 59.9L538 68.8L540 89.7L543 105.7L545 116.8L548 137.3L550 135.8L552 144.0L555 127.4L557 120.7L560 99.3L562 79.6L565 72.2L567 61.5L569 43.2L572 48.6L574 54.7L577 61.8L579 72.4L581 90.9L584 118.5L586 128.2L589 134.9L591 140.1L593 132.8L596 126.5L598 107.4L601 92.6L603 86.6L606 65.1L608 57.6L610 58.7L613 53.4L615 55.2L618 64.7L620 85.7L622 107.4L625 122.7L627 126.4L630 136.8L632 141.2L634 126.9L637 119.2L639 100.2L642 92.0L644 80.7L647 59.5L649 54.5L651 55.5L654 57.0L656 61.6L659 68.2L661 91.3L663 107.1L666 124.1L668 126.3L671 142.0L673 133.0L676 126.5L678 116.8L680 95.6L683 89.5L685 71.0L688 60.8L690 48.7L692 54.1L695 60.3L697 61.5L700 70.8L702 102.1L704 108.6L707 124.5L709 132.0L712 131.3L714 135.7L717 124.2L719 101.6L721 90.5L724 81.4L726 65.6L729 60.0L731 59.0L733 60.3L736 58.0L738 67.3L741 80.4L743 104.1L745 111.8L748 132.7L750 132.6L753 135.9L755 131.7L758 114.3L760 111.0L762 94.7L765 72.9L767 59.8L770 56.1L772 55.0L774 49.2L777 66.6L779 66.1L782 96.2L784 109.0L786 121.1L789 132.3L791 138.2L794 143.4L796 129.6L799 118.7L801 95.8L803 80.5L806 69.9L808 54.0L811 64.4L813 53.1L815 58.9L818 65.6L820 74.3L823 95.3L825 120.3L828 131.4L830 140.1L832 141.5L835 134.1L837 121.9L840 114.5L842 91.7L844 78.9L847 67.4L849 55.2L852 47.5L854 54.7L856 54.1L859 55.7L861 80.4L864 102.2L866 108.6L869 117.7L871 128.3L873 122.5L876 126.8L878 110.7L881 93.4L883 94.5L885 77.9L888 66.7L890 65.9L893 59.8L895 60.9L897 64.4L900 63.9L902 92.6L905 113.7L907 104.2L910 110.7L912 119.6L914 115.7L917 109.0L919 111.3L922 94.8L924 78.4L926 82.9L929 69.2L931 76.1L934 66.1L936 71.0L938 71.4L941 88.3L943 96.1L946 91.0L948 99.8L951 91.5L953 95.0L955 96.4L958 93.1L960 96.0L963 87.7L965 93.7L967 96.4L970 98.3L972 96.4L975 95.9L977 85.1L979 90.9L982 97.0L984 101.0L987 100.6L989 98.3L992 94.3L994 87.0L996 94.7L999 95.3"/>
+<path class="trace-step" d="M88 186v8M129 186v8M169 186v8M208 186v8M250 186v8M288 186v8M330 186v8M371 186v8M411 186v8M450 186v8M489 186v8M531 186v8M573 186v8M612 186v8M651 186v8M692 186v8M732 186v8M772 186v8M812 186v8M853 186v8M893 186v8M935 186v8"/><path class="trace-dot ring" d="M88 69.3h0M129 57.5h0M169 47.5h0M208 48.3h0M250 48.6h0M288 46.3h0M330 49.7h0M371 47.3h0M411 49.4h0M450 42.6h0M489 50.1h0M531 54.4h0M573 43.2h0M612 46.6h0M651 46.1h0M692 47.9h0M732 49.7h0M772 49.2h0M812 53.1h0M853 47.5h0M893 59.8h0M935 65.6h0"/><path class="trace-dot" d="M88 69.3h0M129 57.5h0M169 47.5h0M208 48.3h0M250 48.6h0M288 46.3h0M330 49.7h0M371 47.3h0M411 49.4h0M450 42.6h0M489 50.1h0M531 54.4h0M573 43.2h0M612 46.6h0M651 46.1h0M692 47.9h0M732 49.7h0M772 49.2h0M812 53.1h0M853 47.5h0M893 59.8h0M935 65.6h0"/></svg><!-- /gen -->
+<p class="strip-label" data-ref="source">Simulated walk</p>
+</div>
+
+<div class="wrap demo-panel">
+<div class="demo-controls">
+<dl class="readings">
+<div><dt>Steps</dt><dd data-ref="steps"><!-- gen:hero-steps -->22<!-- /gen --></dd></div>
+<div><dt>Distance walked</dt><dd data-ref="path"><!-- gen:hero-path -->16.8 m<!-- /gen --></dd></div>
+<div><dt>Direction</dt><dd data-ref="bearing">090°</dd></div>
+<div><dt>Pace</dt><dd data-ref="cadence">1.8/s</dd></div>
+</dl>
+<div class="needs-js demo-controls">
+<fieldset class="choice">
+<legend>Where the readings come from</legend>
+<div>
+<label><input type="radio" name="mode" value="simulated" checked> Simulated walk</label>
+<label><input type="radio" name="mode" value="phone"> This phone’s sensors</label>
+</div>
+</fieldset>
+<div class="demo-controls" data-ref="simulated-controls">
+<div class="demo-sliders">
+<label class="field"><span>Pace <span class="value"><span data-ref="cadence-value">1.8</span> steps a second</span></span>
+<input type="range" data-ref="cadence-input" min="1.2" max="2.6" step="0.1" value="1.8"></label>
+<label class="field"><span>Noise <span class="value"><span data-ref="noise-value">0.3</span> m/s²</span></span>
+<input type="range" data-ref="noise-input" min="0" max="2" step="0.1" value="0.3"></label>
+</div>
+<fieldset class="choice">
+<legend>Shape of the walk</legend>
+<div>
+<label><input type="radio" name="shape" value="straight" checked> Straight</label>
+<label><input type="radio" name="shape" value="corner"> One corner</label>
+<label><input type="radio" name="shape" value="back"> Out and back</label>
+<label><input type="radio" name="shape" value="loop"> Loop</label>
+</div>
+</fieldset>
+<div class="buttons"><button class="button" type="button" data-ref="play">Play again</button></div>
+</div>
+<div class="demo-controls" data-ref="phone-controls" hidden>
+<p>Hold the phone flat in front of you, with its top edge pointing where you’ll walk. Walk at your normal pace, then stop.</p>
+<div class="buttons">
+<button class="button" type="button" data-ref="walk">Start walking</button>
+<button class="button quiet" type="button" data-ref="save" hidden>Save this walk as a file</button>
+</div>
+</div>
+<p class="demo-message" role="status" data-ref="message"></p>
+</div>
+<noscript><p class="note">The live demo needs JavaScript. The trace above is a finished simulated walk of <!-- gen:hero-steps -->22<!-- /gen --> steps. Everything else on this site works without it.</p></noscript>
+<details class="needs-js" data-ref="details" hidden>
+<summary>Every step, as a table</summary>
+<div class="table"><table>
+<thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">Length</th><th scope="col">Heading</th></tr></thead>
+<tbody data-ref="rows"></tbody>
+</table></div>
+</details>
+</div>
+<div class="needs-js">
+<svg class="track" viewBox="0 0 200 200" role="img" aria-label="Track of the walk" data-ref="track"></svg>
+</div>
+<aside class="phone" aria-label="Open on a phone">
+<img src="assets/img/qr.svg" width="136" height="136" alt="QR code for this page">
+<p>Scan this to try it with a real walk on your phone.</p>
+</aside>
+</div>
+</div>
+
+<div class="wrap">
+<section class="section split" aria-labelledby="start">
+<div class="prose-block">
+<h2 id="start">Start with one button</h2>
+<p>Install it, or copy <a href="assets/steps.min.js" download>one file</a> next to your page and use a script tag.</p>
+<p>The whole library is <!-- gen:size-all -->5.9 kB<!-- /gen --> gzipped and depends on nothing. The React hooks are a separate import, so plain JavaScript projects never load React.</p>
+<p>The page has to be on HTTPS, because browsers don’t share motion sensors with anything less.</p>
+<p><a href="guide.html">Read the guide</a></p>
+</div>
+<div class="prose-block">
+<div class="code" data-title="Terminal"><pre><code class="sh">npm install stepsjs</code></pre></div>
+<div class="code">
+<div class="variant" data-variant="vanilla"><p class="variant-name">Vanilla JavaScript</p>
+<pre><code class="js">import { createStepCounter } from 'stepsjs'
+
+const counter = createStepCounter()
+const button = document.querySelector('#walk')
+
+counter.subscribe(({ status, steps, distance }) =&gt; {
+  const action = status === 'walking' ? 'Stop' : 'Walk'
+  button.textContent = `${action}: ${steps} steps, ${distance.toFixed(1)} m`
+})
+
+button.addEventListener('click', async () =&gt; {
+  if (counter.getSnapshot().status === 'walking') {
+    counter.stop()
+    return
+  }
+  await counter.requestPermission()
+  counter.start()
+})</code></pre></div>
+<div class="variant" data-variant="react"><p class="variant-name">React</p>
+<pre><code class="js">import { useSteps } from 'stepsjs/react'
+
+export function Pacer() {
+  const { status, steps, distance, requestPermission, start, stop } = useSteps()
+
+  const walk = async () =&gt; {
+    await requestPermission()
+    start()
+  }
+
+  return (
+    &lt;button onClick={status === 'walking' ? stop : walk}&gt;
+      {status === 'walking' ? 'Stop' : 'Walk'}: {steps} steps, {distance.toFixed(1)} m
+    &lt;/button&gt;
+  )
+}</code></pre></div>
+</div>
+</div>
+</section>
+
+<section class="section split" aria-labelledby="how">
+<div class="prose-block">
+<h2 id="how">Every footfall is a pulse</h2>
+<p>When your foot lands, the phone in your hand feels it. steps.js takes gravity out of that signal, smooths it, and counts each clear peak once. How far the signal swings says roughly how long the step was.</p>
+<p>The compass adds a direction to each step, so the steps can be laid end to end to draw where you went.</p>
+<p><a href="how-it-works.html">See each stage of the algorithm</a></p>
+</div>
+<figure class="plot">
+<!-- gen:peaks --><div class="plot-area">
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="The smoothed signal with 10 peaks marked as steps.">
+<path class="trace-grid" d="M0 0V200M127 0V200M254 0V200M381 0V200M508 0V200M635 0V200M761 0V200M888 0V200M0 183.3H1000M0 100.0H1000M0 16.7H1000"/>
+<path class="trace-line" d="M0 100.0L3 97.8L5 97.8L8 97.0L10 95.1L13 94.1L15 94.4L18 94.2L20 95.9L23 97.5L25 100.7L28 101.7L30 103.6L33 103.0L36 103.2L38 103.3L41 101.4L43 96.6L46 96.0L48 94.6L51 94.2L53 94.7L56 95.9L58 98.0L61 99.4L63 101.2L66 102.1L69 103.2L71 103.2L74 101.8L76 102.4L79 104.1L81 102.7L84 101.3L86 99.5L89 99.9L91 99.7L94 96.7L96 94.9L99 95.6L102 95.4L104 96.4L107 97.9L109 97.5L112 96.6L114 97.7L117 97.9L119 98.3L122 97.6L124 97.8L127 100.7L129 104.8L132 111.2L135 115.2L137 120.0L140 125.3L142 126.3L145 127.3L147 126.4L150 121.3L152 118.4L155 113.8L157 109.3L160 104.2L162 97.0L165 90.6L168 82.8L170 76.6L173 71.3L175 67.2L178 64.7L180 65.5L183 67.5L185 72.1L188 73.1L190 76.5L193 80.8L195 86.7L198 90.6L201 98.3L203 106.0L206 115.4L208 123.7L211 129.0L213 133.3L216 137.1L218 137.5L221 136.7L223 132.5L226 128.5L228 126.4L231 121.2L234 116.2L236 108.3L239 100.2L241 94.8L244 85.6L246 78.6L249 71.9L251 65.2L254 61.5L256 60.4L259 60.3L261 60.8L264 60.9L266 65.2L269 72.7L272 80.2L274 89.3L277 97.9L279 110.5L282 121.5L284 130.8L287 139.0L289 146.5L292 148.9L294 149.8L297 149.6L299 146.9L302 141.4L305 132.7L307 121.9L310 113.5L312 103.7L315 93.0L317 82.1L320 73.8L322 66.9L325 61.8L327 56.3L330 55.1L332 52.2L335 50.8L338 51.1L340 53.7L343 61.6L345 72.4L348 81.1L350 93.9L353 106.9L355 118.9L358 131.6L360 137.5L363 142.8L365 147.6L368 150.7L371 151.5L373 150.0L376 144.3L378 138.5L381 128.0L383 119.4L386 107.5L388 97.9L391 87.3L393 77.6L396 71.1L398 65.5L401 59.1L404 57.0L406 54.4L409 54.2L411 55.9L414 57.3L416 62.1L419 68.1L421 74.4L424 84.8L426 97.8L429 110.9L431 125.5L434 136.6L437 147.3L439 155.8L442 157.6L444 156.8L447 154.4L449 147.9L452 142.8L454 133.0L457 121.0L459 113.0L462 101.3L464 90.2L467 81.3L470 71.3L472 64.5L475 60.0L477 53.5L480 52.2L482 51.1L485 48.3L487 48.8L490 53.8L492 59.0L495 68.4L497 78.1L500 90.2L503 105.8L505 119.2L508 129.8L510 141.4L513 149.4L515 154.7L518 158.3L520 157.3L523 154.0L525 147.7L528 140.0L530 131.2L533 122.0L536 111.3L538 101.3L541 92.4L543 82.0L546 71.9L548 64.9L551 57.9L553 52.1L556 50.5L558 48.9L561 49.4L563 50.0L566 54.9L569 64.1L571 75.4L574 85.4L576 98.9L579 114.2L581 129.2L584 138.5L586 145.2L589 148.9L591 151.9L594 153.0L596 150.4L599 147.2L602 142.0L604 132.6L607 123.7L609 113.0L612 100.2L614 90.9L617 81.0L619 70.9L622 63.7L624 58.8L627 53.1L629 51.4L632 48.6L635 46.4L637 48.9L640 55.7L642 63.6L645 73.9L647 84.2L650 96.0L652 108.8L655 121.8L657 132.8L660 140.6L662 146.4L665 151.2L668 153.0L670 154.8L673 152.9L675 148.2L678 141.1L680 133.5L683 122.6L685 113.1L688 102.8L690 90.8L693 79.1L695 70.0L698 62.9L701 58.9L703 53.5L706 49.7L708 49.4L711 51.1L713 55.5L716 62.6L718 70.4L721 79.8L723 90.9L726 102.6L728 113.0L731 121.6L734 128.4L736 134.6L739 139.9L741 142.6L744 143.8L746 143.5L749 141.6L751 138.0L754 132.3L756 126.8L759 118.6L761 109.7L764 102.4L766 92.1L769 82.0L772 73.5L774 66.7L777 61.7L779 59.4L782 57.8L784 59.2L787 61.7L789 66.1L792 71.3L794 78.2L797 85.5L799 92.8L802 102.1L805 112.6L807 119.3L810 124.3L812 129.5L815 133.1L817 134.4L820 134.1L822 130.5L825 128.0L827 124.5L830 119.7L832 115.9L835 110.8L838 105.9L840 102.1L843 98.0L845 92.6L848 89.0L850 83.2L853 79.8L855 78.7L858 74.2L860 71.1L863 72.6L865 75.6L868 80.2L871 84.8L873 87.4L876 92.3L878 95.9L881 101.1L883 101.4L886 102.5L888 104.7L891 106.6L893 109.1L896 111.4L898 110.1L901 110.8L904 109.6L906 108.1L909 106.6L911 104.8L914 105.7L916 103.9L919 101.8L921 102.8L924 102.7L926 101.9L929 100.4L931 99.1L934 100.4L937 103.9L939 103.1L942 102.3L944 102.9L947 102.5L949 100.8L952 99.7L954 97.5L957 95.5L959 95.1L962 95.2L964 96.6L967 97.6L970 96.9L972 99.0L975 99.6L977 100.6L980 98.3L982 99.2L985 101.1L987 102.8L990 100.8L992 99.6L995 98.8L997 101.0L1000 100.5"/>
+<path class="trace-limit" d="M0 87.1H1000"/><path class="trace-limit" d="M0 102.6H1000"/><path class="trace-dot ring" d="M178 64.7h0M259 60.3h0M335 50.8h0M409 54.2h0M485 48.3h0M558 48.9h0M635 46.4h0M708 49.4h0M782 57.8h0M860 71.1h0"/><path class="trace-dot" d="M178 64.7h0M259 60.3h0M335 50.8h0M409 54.2h0M485 48.3h0M558 48.9h0M635 46.4h0M708 49.4h0M782 57.8h0M860 71.1h0"/></svg>
+<span class="y" aria-hidden="true" style="top:91.7%">-5</span><span class="y" aria-hidden="true" style="top:50.0%">0</span><span class="y" aria-hidden="true" style="top:8.3%">5</span>
+<span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.0000)">0</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.2538)">2</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.5076)">4</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.7614)">6 s</span>
+<span class="limit above" aria-hidden="true" style="top:43.5%">peak limit</span><span class="limit below" aria-hidden="true" style="top:51.3%">dip limit</span>
+<span aria-hidden="true" style="left:calc(2.75rem + 0.5rem);top:0.5rem">m/s²</span>
+</div><!-- /gen -->
+<figcaption>Ten simulated footfalls after smoothing. A step counts where the signal peaks above the upper dashed line. The next one can’t count until the signal has dropped below the lower one.</figcaption>
+</figure>
+</section>
+
+<section class="section split" aria-labelledby="limits">
+<h2 id="limits">Know what it can’t do</h2>
+<div class="prose-block">
+<ul class="plain-list">
+<li>Distance is a rough guess until you <a href="guide.html#calibration">set your stride</a> by walking a distance you have measured.</li>
+<li>It records only while the page is open and the screen is on. It is for measuring one walk, not for counting steps all day.</li>
+<li>Shaking the phone can count as steps, and magnets or steel throw off the compass.</li>
+<li>It has been tested on simulated walks, not yet on real phones against a tape measure. So there is no accuracy figure here.</li>
+</ul>
+<p><a href="accuracy.html">Read about accuracy and limits</a></p>
+</div>
+</section>
+
+<section class="section split" aria-labelledby="blog">
+<h2 id="blog">From the blog</h2>
+<ul class="post-list">
+<li><h3><a href="blog/how-a-phone-counts-steps.html">How a phone counts your steps</a></h3>
+<p>A footfall is a pulse. The hard part is counting each one once.</p></li>
+<li><h3><a href="blog/from-steps-to-metres.html">How to turn steps into metres</a></h3>
+<p>Why long steps shake the phone more, and why ten measured metres make it personal.</p></li>
+<li><h3><a href="blog/which-way-did-you-walk.html">Which way did you walk?</a></h3>
+<p>Drawing a path from a compass, and the trap that hides at north.</p></li>
+</ul>
+</section>
+
+<section class="section split" aria-labelledby="contribute">
+<h2 id="contribute">Help build it</h2>
+<div class="prose-block">
+<p>steps.js is open source under the MIT licence, and it needs more than code. The most useful thing you can give it is a walk: record one on your phone, count your steps out loud, and send the file. Each one becomes a test that every later change has to pass.</p>
+<p>There are also bugs to report, phones to try, words to improve and small features to pick up.</p>
+<div class="buttons">
+<a class="button" href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CONTRIBUTING.md">How to contribute</a>
+<a class="button quiet" href="https://github.com/opeoluwa-ogunlaja/steps.js/issues">Browse open issues</a>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Sensor readings never leave your device. This site has no analytics, no cookies, and loads nothing from other sites.</p>
+<nav aria-label="Project">
+<ul>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CONTRIBUTING.md">Contribute</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/issues">Issues</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CHANGELOG.md">Changes</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/LICENSE">MIT licence</a></li>
+<li><a href="feed.xml">Feed</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>

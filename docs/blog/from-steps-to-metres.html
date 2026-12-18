@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to turn steps into metres | steps.js</title>
+<meta name="description" content="Step length changes with every stride. See how a phone guesses it from the bounce in each step, and why walking ten measured metres makes it personal.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<link rel="canonical" href="https://opeoluwa-ogunlaja.github.io/steps.js/blog/from-steps-to-metres.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="steps.js">
+<meta property="og:title" content="How to turn steps into metres">
+<meta property="og:description" content="Step length changes with every stride. See how a phone guesses it from the bounce in each step, and why walking ten measured metres makes it personal.">
+<meta property="og:url" content="https://opeoluwa-ogunlaja.github.io/steps.js/blog/from-steps-to-metres.html">
+<meta property="og:image" content="https://opeoluwa-ogunlaja.github.io/steps.js/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A motion signal with each footfall marked, and the words: Count steps in the browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-18">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="alternate" type="application/atom+xml" title="steps.js blog" href="../feed.xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/js/theme.js"></script>
+<script type="module" src="../assets/js/site.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "steps.js", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to turn steps into metres", "item": "https://opeoluwa-ogunlaja.github.io/steps.js/blog/from-steps-to-metres.html"}]}, {"@type": "BlogPosting", "headline": "How to turn steps into metres", "description": "Step length changes with every stride. See how a phone guesses it from the bounce in each step, and why walking ten measured metres makes it personal.", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/blog/from-steps-to-metres.html", "image": "https://opeoluwa-ogunlaja.github.io/steps.js/assets/img/share.png", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "en", "author": {"@type": "Organization", "name": "steps.js", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}, "publisher": {"@type": "Organization", "name": "steps.js", "url": "https://opeoluwa-ogunlaja.github.io/steps.js/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="../index.html"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M1.5 12h6l3 5 5.5-13 5 11 2.5-3h9"/><circle cx="16" cy="4" r="3"/></svg>steps.js</a>
+<nav class="site-nav" id="site-nav" aria-label="Site">
+<ul>
+<li><a href="../guide.html">Guide</a></li>
+<li><a href="../api.html">API</a></li>
+<li><a href="../how-it-works.html">How it works</a></li>
+<li><a href="../accuracy.html">Accuracy</a></li>
+<li><a href="../blog/index.html" aria-current="true">Blog</a></li>
+<li><a data-repo href="https://github.com/opeoluwa-ogunlaja/steps.js">GitHub</a></li>
+</ul>
+</nav>
+<button class="icon-button theme-button" type="button" aria-label="Change the theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+<button class="icon-button menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+</div>
+</header>
+<main id="main" class="wrap page">
+<article class="article">
+<h1>How to turn steps into metres</h1>
+<p class="date"><time datetime="2026-12-18">18 December 2026</time></p>
+<p class="lead">Once you have a step count, distance sounds easy: multiply by the length of a step. But whose step? And was it a stroll or a march? A phone can make a good guess at both from the way it shakes.</p>
+
+<h2 id="multiply">Why one number isn’t enough</h2>
+<p>Many step counters use a fixed stride, often worked out from your height. That breaks as soon as you change pace. People take shorter steps when they are tired, when they climb, and when they are looking at a phone. Over a hundred steps, a few centimetres each way adds up to metres.</p>
+<p>It would be better to measure each step on its own.</p>
+
+<h2 id="bounce">Long steps bounce more</h2>
+<p>Try this in a mirror. Take tiny steps and your head stays almost level. Take long ones and it bobs up and down. The wider your legs open, the further your body drops between them.</p>
+<p>The phone feels that bob. A gentle step makes a small swing in the signal, and a long one makes a big swing.</p>
+<figure class="plot">
+<!-- gen:bounce --><div class="plot-area">
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Four gentle steps with a small swing, then four long steps with a large swing.">
+<path class="trace-grid" d="M0 0V200M137 0V200M273 0V200M410 0V200M546 0V200M683 0V200M820 0V200M956 0V200M0 180.0H1000M0 100.0H1000M0 20.0H1000"/>
+<path class="trace-line" d="M0 100.4L3 99.6L5 99.0L8 98.7L11 98.5L14 98.2L16 97.5L19 96.6L22 96.7L25 96.9L27 96.4L30 96.2L33 95.6L36 95.7L38 96.1L41 96.2L44 96.3L46 96.6L49 96.8L52 97.4L55 97.4L57 97.4L60 97.5L63 98.3L66 99.7L68 101.6L71 103.4L74 105.6L77 107.9L79 110.7L82 112.4L85 113.5L87 114.4L90 114.8L93 114.8L96 114.7L98 113.3L101 111.2L104 109.3L107 106.4L109 103.8L112 100.3L115 96.3L117 93.0L120 90.3L123 87.3L126 85.2L128 83.0L131 81.4L134 80.9L137 80.7L139 80.4L142 80.9L145 81.8L148 83.3L150 86.1L153 89.2L156 93.0L158 97.3L161 102.0L164 106.8L167 111.7L169 115.6L172 119.0L175 121.4L178 123.7L180 124.4L183 124.2L186 123.5L189 122.5L191 120.1L194 116.8L197 112.6L199 108.5L202 104.5L205 99.9L208 95.2L210 91.0L213 87.1L216 83.3L219 80.5L221 77.9L224 75.9L227 74.7L230 74.3L232 74.8L235 76.7L238 78.9L240 82.2L243 86.4L246 90.8L249 95.6L251 100.5L254 105.5L257 110.6L260 115.4L262 118.9L265 122.0L268 124.0L270 125.4L273 126.0L276 125.3L279 124.1L281 122.1L284 119.5L287 115.9L290 112.0L292 107.6L295 103.2L298 98.0L301 93.2L303 88.6L306 85.0L309 81.9L311 79.1L314 77.4L317 76.9L320 76.7L322 77.0L325 77.5L328 78.6L331 81.5L333 84.7L336 88.2L339 92.9L342 97.8L344 103.3L347 108.2L350 111.9L352 115.1L355 117.7L358 119.0L361 120.4L363 120.6L366 120.6L369 120.0L372 118.8L374 116.5L377 114.2L380 111.4L383 108.4L385 105.5L388 102.3L391 98.8L393 95.9L396 93.4L399 90.7L402 88.3L404 86.3L407 85.1L410 84.8L413 85.0L415 85.1L418 85.6L421 87.4L423 89.8L426 92.2L429 94.1L432 96.1L434 98.6L437 100.7L440 101.4L443 102.2L445 102.9L448 103.9L451 104.2L454 103.9L456 104.0L459 104.5L462 104.3L464 103.9L467 103.6L470 103.6L473 103.3L475 103.1L478 103.1L481 102.9L484 102.9L486 102.6L489 102.3L492 102.7L495 102.6L497 102.5L500 102.7L500 99.9L503 98.9L505 98.1L508 97.4L511 96.7L514 95.7L516 94.4L519 92.8L522 92.3L525 91.8L527 90.8L530 90.0L533 89.0L536 88.8L538 89.1L541 89.1L544 89.3L546 89.9L549 90.4L552 91.3L555 91.8L557 92.3L560 92.9L563 95.2L566 98.6L568 103.3L571 108.4L574 114.4L577 120.9L579 128.1L582 133.5L585 137.4L587 140.2L590 141.4L593 141.2L596 139.8L598 136.1L601 130.8L604 124.8L607 117.1L609 109.2L612 100.2L615 90.5L617 81.6L620 73.6L623 65.7L626 59.3L628 53.8L631 49.6L634 47.6L637 46.9L639 47.0L642 48.5L645 51.0L648 55.5L650 62.7L653 71.4L656 81.6L658 93.0L661 105.7L664 118.9L667 131.7L669 142.4L672 151.5L675 158.5L678 164.0L680 166.6L683 166.7L686 164.8L689 161.1L691 154.6L694 145.9L697 135.4L699 124.2L702 112.5L705 99.9L708 87.2L710 75.3L713 64.3L716 54.1L719 46.0L721 39.2L724 34.5L727 31.9L730 31.4L732 32.9L735 36.5L738 41.9L740 50.3L743 61.3L746 73.2L749 86.4L751 100.4L754 114.9L757 129.2L760 141.7L762 151.4L765 159.5L768 165.3L770 169.2L773 170.6L776 169.3L779 165.9L781 160.3L784 152.8L787 143.3L790 132.5L792 120.7L795 108.4L798 95.2L801 82.7L803 70.7L806 60.5L809 51.7L811 44.3L814 39.3L817 36.9L820 36.2L822 37.1L825 38.8L828 42.5L831 49.8L833 59.2L836 69.6L839 81.4L842 94.0L844 107.7L847 120.5L850 130.9L852 138.9L855 145.5L858 150.1L861 153.5L863 154.9L866 154.8L869 153.1L872 149.8L874 144.5L877 138.3L880 130.9L883 122.9L885 114.7L888 105.9L891 96.9L893 88.7L896 81.4L899 74.5L902 68.5L904 63.8L907 61.0L910 59.9L913 60.2L915 60.8L918 62.5L921 66.7L923 72.9L926 79.4L929 85.2L932 90.9L934 97.0L937 102.6L940 105.7L943 107.5L945 108.7L948 110.2L951 111.0L954 111.0L956 111.4L959 111.9L962 111.8L964 111.3L967 110.7L970 110.4L973 109.7L975 109.0L978 108.4L981 107.6L984 106.9L986 105.9L989 105.0L992 104.7L995 104.3L997 103.8L1000 103.7"/>
+<path class="trace-dot ring" d="M139 80.4h0M230 74.3h0M320 76.7h0M410 84.8h0M637 46.9h0M730 31.4h0M820 36.2h0M910 59.9h0"/><path class="trace-dot" d="M139 80.4h0M230 74.3h0M320 76.7h0M410 84.8h0M637 46.9h0M730 31.4h0M820 36.2h0M910 59.9h0"/></svg>
+<span class="y" aria-hidden="true" style="top:90.0%">-4</span><span class="y" aria-hidden="true" style="top:50.0%">0</span><span class="y" aria-hidden="true" style="top:10.0%">4</span>
+<span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.0000)">0</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.2732)">2</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.5464)">4</span><span class="x" aria-hidden="true" style="left:calc(2.75rem + (100% - 2.75rem) * 0.8197)">6 s</span>
+
+<span aria-hidden="true" style="left:calc(2.75rem + 0.5rem);top:0.5rem">m/s²</span>
+</div><!-- /gen -->
+<figcaption>Two simulated walks, one after the other. Four gentle steps on the left, four long ones on the right.</figcaption>
+</figure>
+<p>In 2002, H. Weinberg at Analog Devices published a short recipe for this. Take the swing of the step, take the square root, then take the square root again. Multiply by a constant, and you have the length in metres.</p>
+<p>Taking the root twice keeps things sensible. A step that swings the signal twice as hard isn’t twice as long. The recipe makes it about a fifth longer, which is closer to how legs work.</p>
+
+<h2 id="constant">The constant is you</h2>
+<p>That constant is the catch. It depends on your height, how you walk, how you hold the phone, and which phone it is. steps.js starts with 0.5, which is only a guess.</p>
+<p>Luckily, there is an easy way to find yours:</p>
+<ol>
+<li>Measure out ten metres with a tape.</li>
+<li>Walk it at your normal pace with the phone in your hand.</li>
+<li>Tell the phone it was ten metres.</li>
+</ol>
+<p>The phone has already added up all those double square roots. Ten divided by that total is your constant, and every later walk uses it. This is called calibration.</p>
+<p>A few rules keep bad walks out. At least four steps are needed, because fewer say too little about you. And if the constant comes out in a range that no real stride gives, the walk is thrown away. That usually means the distance was typed wrong.</p>
+
+<h2 id="yours">It is yours alone</h2>
+<p>Your constant won’t suit your friend, and it may not suit your next phone. If somebody else borrows the phone, they need to walk the ten metres too. Changing how you hold the phone counts as well. Set it while holding the phone the way you will when you measure.</p>
+
+<h2 id="more">Try it</h2>
+<p>You can <a href="../guide.html#calibration">set your own stride in the guide</a>, right on the page. On a computer it uses a simulated walk. We haven’t yet tested how close this gets on real phones, and <a href="../accuracy.html">the accuracy page</a> says so plainly. Next: <a href="which-way-did-you-walk.html">which way did you walk?</a></p>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Sensor readings never leave your device. This site has no analytics, no cookies, and loads nothing from other sites.</p>
+<nav aria-label="Project">
+<ul>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CONTRIBUTING.md">Contribute</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/issues">Issues</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/CHANGELOG.md">Changes</a></li>
+<li><a href="https://github.com/opeoluwa-ogunlaja/steps.js/blob/main/LICENSE">MIT licence</a></li>
+<li><a href="../feed.xml">Feed</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+</body>
+</html>
