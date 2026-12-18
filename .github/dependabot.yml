@@ -7,6 +7,10 @@ updates:
     groups:
       dev-dependencies:
         patterns: ['*']
+    # A new major version often breaks something, so a person should choose when to move.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
