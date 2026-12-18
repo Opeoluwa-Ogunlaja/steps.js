@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light dark;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+
+main {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.distance {
+  margin: 0;
+  font-size: 4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input {
+  font: inherit;
+  padding: 0.5rem 1rem;
+}
+
+button {
+  margin: 0 0.5rem 0.5rem 0;
+}
+
+label {
+  display: block;
+  margin: 1rem 0;
+}
+
+section {
+  margin-top: 2rem;
+  border-top: 1px solid;
+}
